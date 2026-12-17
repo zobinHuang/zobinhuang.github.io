@@ -53,7 +53,7 @@
   function linksHTML(links, lang) {
     return (links || [])
       .map(l => linkHTML(l.href, esc(t(l.label, lang))))
-      .join(" · ");
+      .join("");
   }
 
   function contactHTML(lang) {
@@ -66,8 +66,11 @@
 
   // Turns [[name]] into that place's logo.
   function withLogos(html) {
-    return html.replace(/\[\[(\w+)\]\]/g, (m, k) =>
-      SITE.logos && SITE.logos[k] ? `<img class="logo" src="${esc(SITE.logos[k])}" alt="">` : "");
+    const img = k => SITE.logos && SITE.logos[k]
+      ? `<img class="logo" src="${esc(SITE.logos[k])}" alt="">` : "";
+    // Keep each logo on the same line as the word or link after it.
+    return html.replace(/\[\[(\w+)\]\]\s*(<a\b[^>]*>.*?<\/a>|[^\s<]+)?/g, (m, k, next) =>
+      next ? `<span class="nowrap">${img(k)} ${next}</span>` : img(k));
   }
 
   // Links written by hand in the content get the same rules as the rest.
@@ -112,7 +115,7 @@
         <div class="project-text">
           <h3>${t(p.title, lang)}</h3>
           <p>${t(p.text, lang)}</p>
-          ${p.links && p.links.length ? `<p>${linksHTML(p.links, lang)}</p>` : ""}
+          ${p.links && p.links.length ? `<p class="links">${linksHTML(p.links, lang)}</p>` : ""}
         </div>
         ${p.media && p.media.length ? `<div class="project-images">${
           p.media.map(m => mediaHTML(m, t(p.title, lang))).join("")
@@ -125,6 +128,7 @@
       return `
       <li>
         <p>${date ? `<b>${esc(date)}</b> ` : ""}${t(n.text, lang)}</p>
+        ${n.links && n.links.length ? `<p class="links">${linksHTML(n.links, lang)}</p>` : ""}
         ${n.images && n.images.length ? `<div class="news-images">${
           n.images.map(src => mediaHTML(src, "")).join("")
         }</div>` : ""}
@@ -135,7 +139,7 @@
     document.getElementById("papers").innerHTML = SITE.papers.map(p => `
       <li>
         ${[p.title, p.authors, p.venue].map(endWithPeriod).join(" ")}
-        ${p.links && p.links.length ? linksHTML(p.links, lang) : ""}
+        ${p.links && p.links.length ? `<span class="links">${linksHTML(p.links, lang)}</span>` : ""}
       </li>`).join("");
 
     document.querySelectorAll("[data-lang]").forEach(a => {

@@ -17,11 +17,11 @@ const SITE = {
   // One paragraph per item. Plain HTML is allowed (links, <b>), plus [[logo]] marks.
   bio: {
     en: [
-      "I am <b>Zhuobin Huang</b> (Zobin), a PhD student in the [[nus]] <a href=\"https://www.xtra.science/\">Xtra Computing Group, National University of Singapore</a>, advised by <a href=\"https://www.comp.nus.edu.sg/~hebs/\">Prof. Bingsheng He</a>. I work on making large GPU systems observable, so that the people who run them can see what the hardware is actually doing.",
+      "I am <b>Zhuobin Huang</b> (Zobin), a PhD student in the [[nus]] <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> at the National University of Singapore, advised by <a href=\"https://www.comp.nus.edu.sg/~hebs/\">Prof. Bingsheng He</a>. I work on making large GPU systems observable, so that the people who run them can see what the hardware is actually doing.",
       "Before that I received my M.Eng and B.Eng from [[uestc]] University of Electronic Science and Technology of China, advised by <a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">Prof. Shizhong Xu</a>, and worked as a research assistant at [[sjtu]] IPADS, Shanghai Jiao Tong University, advised by <a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">Prof. Xingda Wei</a>. I also interned at [[bytedance]] ByteDance and [[oneflow]] OneFlow."
     ],
     zh: [
-      "我是<b>黄卓彬</b>（Zobin），[[nus]] <a href=\"https://www.xtra.science/\">新加坡国立大学 Xtra Computing Group</a> 的博士生，导师是<a href=\"https://www.comp.nus.edu.sg/~hebs/\">何炳胜教授</a>。我的研究关注大规模 GPU 系统的可观测性，让运行这些系统的人能看清硬件究竟在做什么。",
+      "我是<b>黄卓彬</b>（Zobin），[[nus]] 新加坡国立大学 <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> 的博士生，导师是<a href=\"https://www.comp.nus.edu.sg/~hebs/\">何炳胜教授</a>。我的研究关注大规模 GPU 系统的可观测性，让运行这些系统的人能看清硬件究竟在做什么。",
       "此前我在 [[uestc]] 电子科技大学获得工学硕士与学士学位，导师是<a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">徐世中教授</a>；在 [[sjtu]] 上海交通大学 IPADS 实验室担任研究助理，导师是<a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">魏星达老师</a>。我也曾在 [[bytedance]] 字节跳动和 [[oneflow]] 一流科技实习。"
     ]
   },
@@ -83,7 +83,7 @@ const SITE = {
   newsTitle: { en: "News", zh: "动态" },
 
   // Newest first. date is free text; leave it "" to show none.
-  // images are optional pictures shown under the line.
+  // images are optional pictures shown under the line, links optional buttons.
   news: [
     {
       date: { en: "", zh: "" }, // TODO date
@@ -93,12 +93,13 @@ const SITE = {
       }
     },
     {
-      date: { en: "", zh: "" }, // TODO date
+      date: { en: "Jul 2026", zh: "2026 年 7 月" },
       text: {
         en: "Presented Mars Compute to the President of Singapore and the President of the National University of Singapore.",
         zh: "向新加坡总统和新加坡国立大学校长介绍了 Mars Compute。"
       },
-      images: ["images/news/present-1.jpg", "images/news/present-2.jpg"]
+      images: ["images/news/present-1.jpg", "images/news/present-2.jpg"],
+      links: [{ label: { en: "Press", zh: "媒体报道" }, href: "https://lnkd.in/p/gYpX75ni" }]
     },
     {
       date: { en: "", zh: "" }, // TODO date, pictures to come
