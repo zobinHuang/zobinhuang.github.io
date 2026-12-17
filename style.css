@@ -57,13 +57,19 @@ h1, h2, h3, .topbar .name { font-family: Georgia, "Times New Roman", "SimSun", "
 
 .project {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr 320px;
   gap: 28px;
   align-items: start;
   margin-bottom: 2.4em;
 }
 .project-images { display: grid; gap: 12px; }
-.project-images img { width: 100%; display: block; border: 1px solid #000; }
+.project-images img, .project-images video { width: 100%; display: block; border: 1px solid #000; }
+
+#news { list-style: none; padding: 0; margin: 0; }
+#news li { margin-bottom: 1.2em; }
+#news li p { margin: 0 0 0.6em; }
+.news-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.news-images img { width: 100%; display: block; border: 1px solid #000; }
 
 #papers { padding-left: 1.4em; margin: 0; }
 #papers li { margin-bottom: 0.8em; }

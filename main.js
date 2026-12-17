@@ -83,6 +83,12 @@
     });
   }
 
+  // A picture path, or { video, poster } for a silent looping animation.
+  function mediaHTML(m, alt) {
+    if (typeof m === "string") return `<img src="${esc(m)}" alt="${esc(alt)}" loading="lazy">`;
+    return `<video src="${esc(m.video)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} autoplay muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video>`;
+  }
+
   function endWithPeriod(s) {
     return /[.?!]$/.test(s) ? s : s + ".";
   }
@@ -108,10 +114,23 @@
           <p>${t(p.text, lang)}</p>
           ${p.links && p.links.length ? `<p>${linksHTML(p.links, lang)}</p>` : ""}
         </div>
-        ${p.images && p.images.length ? `<div class="project-images">${
-          p.images.map(src => `<img src="${esc(src)}" alt="${esc(t(p.title, lang))}" loading="lazy">`).join("")
+        ${p.media && p.media.length ? `<div class="project-images">${
+          p.media.map(m => mediaHTML(m, t(p.title, lang))).join("")
         }</div>` : ""}
       </article>`).join("");
+
+    const news = document.getElementById("news");
+    news.innerHTML = SITE.news.map(n => {
+      const date = t(n.date, lang);
+      return `
+      <li>
+        <p>${date ? `<b>${esc(date)}</b> ` : ""}${t(n.text, lang)}</p>
+        ${n.images && n.images.length ? `<div class="news-images">${
+          n.images.map(src => mediaHTML(src, "")).join("")
+        }</div>` : ""}
+      </li>`;
+    }).join("");
+    hardenLinks(news);
 
     document.getElementById("papers").innerHTML = SITE.papers.map(p => `
       <li>

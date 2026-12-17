@@ -38,61 +38,161 @@ const SITE = {
 
   projectsTitle: { en: "What I am building", zh: "正在构建的项目" },
 
-  // Each project: a title, one paragraph and its links on the left, an image on the right.
-  // Put images in images/projects/. If you list several images they stack on the right.
+  // Each project: a title, one paragraph and its links on the left, media on the right.
+  // Media go in images/projects/. An entry is a picture path, or
+  // { video: "x.mp4", poster: "x.jpg" } for a looping animation.
   projects: [
     {
-      title: { en: "PhoenixOS", zh: "PhoenixOS" },
-      images: ["images/projects/placeholder.svg"],
+      title: { en: "Xtrace", zh: "Xtrace" },
+      media: [{ video: "images/projects/xtrace.mp4", poster: "images/projects/xtrace-poster.webp" }],
       text: {
-        en: "An OS level system that checkpoints and restores GPU processes while they keep running. It overlaps checkpointing with kernel execution through copy on write and recomputation, and speeds up restore by pooling GPU contexts.",
-        zh: "一个操作系统层面的 GPU 进程保存与恢复系统，在程序不停机的情况下完成保存。它通过写时拷贝与恢复时重算，让保存与 GPU Kernel 的执行重叠进行，并通过 GPU 上下文池化加速恢复。"
+        en: "High fidelity tracing inside GPU kernels. Xtrace splices tracing instructions into the kernel binary, so a code agent can see where a kernel actually stalls, instruction by instruction, and fix it. It is part of G-Watch, a toolbox for agentic GPU kernel optimization, and its commercial version is MarsTrace.",
+        zh: "高保真的 GPU Kernel 内部追踪。Xtrace 在二进制层面把追踪指令拼接进 Kernel，让代码智能体能逐条指令看清 Kernel 究竟卡在哪里，再动手优化。它是面向智能体 GPU Kernel 优化的工具箱 G-Watch 的一部分，商业版本是 MarsTrace。"
+      },
+      links: [
+        { label: { en: "Website", zh: "网站" }, href: "https://g-watch.github.io/" },
+        { label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2609.28769" },
+        { label: { en: "MarsTrace", zh: "MarsTrace" }, href: "https://marscompute.ai/marstrace" }
+      ]
+    },
+    {
+      title: { en: "RollRook", zh: "RollRook" },
+      media: ["images/projects/rollrook.jpg"],
+      text: {
+        en: "A console for directing a fleet of code agents across machines, from one Mac. Agents work in teams, and their playbooks are written in Runa, the only code you write in the agent era.",
+        zh: "一个在 Mac 上指挥一整支代码智能体舰队的控制台，智能体分布在多台机器上，以团队协作。它们遵循的流程用 Runa 编写：智能体时代你唯一需要写的代码。"
+      },
+      links: [
+        { label: { en: "Website", zh: "网站" }, href: "https://rollrook.com/" }
+      ]
+    },
+    {
+      title: { en: "PhoenixOS", zh: "PhoenixOS" },
+      media: [{ video: "images/projects/phoenixos.mp4", poster: "images/projects/phoenixos-poster.jpg" }],
+      text: {
+        en: "An OS level system that checkpoints and restores GPU processes while they keep running. It overlaps checkpointing with kernel execution through copy on write and recomputation, and speeds up restore by pooling GPU contexts. Published at SOSP 2025.",
+        zh: "一个操作系统层面的 GPU 进程保存与恢复系统，在程序不停机的情况下完成保存。它通过写时拷贝与恢复时重算，让保存与 GPU Kernel 的执行重叠进行，并通过 GPU 上下文池化加速恢复。论文发表于 SOSP 2025。"
       },
       links: [
         { label: { en: "Code", zh: "代码" }, href: "https://github.com/SJTU-IPADS/PhoenixOS" },
         { label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2405.12079" }
       ]
+    }
+  ],
+
+  newsTitle: { en: "News", zh: "动态" },
+
+  // Newest first. date is free text; leave it "" to show none.
+  // images are optional pictures shown under the line.
+  news: [
+    {
+      date: { en: "", zh: "" }, // TODO date
+      text: {
+        en: "Released <a href=\"https://marscompute.ai/marstrace\">MarsTrace</a>, the commercial version of Xtrace. Welcome to try it!",
+        zh: "发布了 Xtrace 的商业版本 <a href=\"https://marscompute.ai/marstrace\">MarsTrace</a>，欢迎试用！"
+      }
     },
     {
-      title: { en: "Project name", zh: "项目名称" },
-      images: ["images/projects/placeholder.svg"],
+      date: { en: "", zh: "" }, // TODO date
       text: {
-        en: "One paragraph about this project: what it is, why it matters, and where it stands now.",
-        zh: "用一段话介绍这个项目：它是什么，为什么重要，现在进展到哪里。"
+        en: "Presented Mars Compute to the President of Singapore and the President of the National University of Singapore.",
+        zh: "向新加坡总统和新加坡国立大学校长介绍了 Mars Compute。"
       },
-      links: [
-        { label: { en: "Code", zh: "代码" }, href: "#" }
-      ]
+      images: ["images/news/present-1.jpg", "images/news/present-2.jpg"]
+    },
+    {
+      date: { en: "", zh: "" }, // TODO date, pictures to come
+      text: { en: "Meet Jeff!!", zh: "见到了 Jeff！！" }
+    },
+    {
+      date: { en: "Jan 2026", zh: "2026 年 1 月" },
+      text: {
+        en: "Joined <a href=\"https://marscompute.ai/\">Mars Compute</a>.",
+        zh: "加入 <a href=\"https://marscompute.ai/\">Mars Compute</a>。"
+      }
+    },
+    {
+      date: { en: "Oct 2025", zh: "2025 年 10 月" },
+      text: {
+        en: "PhoenixOS appeared at SOSP 2025.",
+        zh: "PhoenixOS 发表于 SOSP 2025。"
+      }
+    },
+    {
+      date: { en: "Apr 2025", zh: "2025 年 4 月" },
+      text: {
+        en: "Our paper appeared at ICLR 2025.", // TODO which paper
+        zh: "我们的论文发表于 ICLR 2025。"
+      }
     }
   ],
 
   papersTitle: { en: "Papers", zh: "论文" },
 
-  // Your own name is wrapped in <b> so it stands out.
+  // Newest first. Your own name is wrapped in <b> so it stands out.
   papers: [
     {
-      authors: "Xingda Wei, <b>Zhuobin Huang</b>, et al.",
-      title: "PhoenixOS: Concurrent OS level GPU Checkpoint and Restore with Validated Speculation",
-      venue: "arXiv, 2024",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2405.12079" }]
+      authors: "<b>Zhuobin Huang</b>, Kai Zhang, Weihao Cui, Hongshi Tan, Liang Luo, Christopher Dewan, Shen Li, Bingsheng He",
+      title: "Xtrace: High-Fidelity GPU Intra-Kernel Tracing via Binary-Level Instruction Splicing",
+      venue: "arXiv, 2026",
+      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2609.28769" }]
+    },
+    {
+      authors: "Yijun Sun, Xudong Liao, <b>Zhuobin Huang</b>, Kai Chen, Nikita Lazarev, Zhizhen Zhong",
+      title: "XM-Sparse: High-Throughput Sparse-Attention LLM Serving over Scale-up Memory Pools",
+      venue: "arXiv, 2026",
+      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2611.22280" }]
+    },
+    {
+      authors: "Zou Qingyun, Bin Gao, <b>Zhuobin Huang</b>, Weng-Fai Wong, Tulika Mitra, Bingsheng He",
+      title: "ECO: Energy-Oriented Configuration Optimization for Attention FFN Disaggregated LLM Serving",
+      venue: "arXiv, 2026",
+      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2610.08373" }]
+    },
+    {
+      authors: "Xiaoze Fan, Jianhao Wang, Weihao Cui, Han Zhao, <b>Zhuobin Huang</b>, Yangjie Zhou, Yuxian Qiu, Shixuan Sun, Bingsheng He, Quan Chen, Minyi Guo",
+      title: "Dissecting How Die Scaling Breaks GPU Fine-grained Scheduling",
+      venue: "arXiv, 2026",
+      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2609.24270" }]
+    },
+    {
+      authors: "Xingda Wei, <b>Zhuobin Huang</b>, Tianle Sun, Yingyi Hao, Rong Chen, Mingcong Han, Jinyu Gu, Haibo Chen",
+      title: "PhoenixOS: Concurrent OS-level GPU Checkpoint and Restore with Validated Speculation",
+      venue: "SOSP 2025",
+      links: [
+        { label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2405.12079" },
+        { label: { en: "Code", zh: "代码" }, href: "https://github.com/SJTU-IPADS/PhoenixOS" }
+      ]
+    },
+    {
+      authors: "Xingda Wei, Fangming Lu, <b>Zhuobin Huang</b>, Rong Chen, Mingyu Wu, Haibo Chen",
+      title: "Towards Serialization/Deserialization-free State Transfer in Serverless Workflows",
+      venue: "ACM Transactions on Computer Systems, 2025",
+      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://dl.acm.org/doi/10.1145/3725986" }]
+    },
+    {
+      authors: "Fangming Lu, Xingda Wei, <b>Zhuobin Huang</b>, Rong Chen, Haibo Chen",
+      title: "Serialization/Deserialization-free State Transfer in Serverless Workflows",
+      venue: "EuroSys 2024, Best Paper Award",
+      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://dl.acm.org/doi/abs/10.1145/3627703.3629568" }]
     },
     {
       authors: "Yihan Yang, <b>Zhuobin Huang</b>, Antoine Kaufmann, Jialin Li",
       title: "Protected Data Plane OS Using Memory Protection Keys and Lightweight Activation",
       venue: "arXiv, 2023",
-      links: [{ label: { en: "Preprint", zh: "预印本" }, href: "https://arxiv.org/abs/2302.14417" }]
-    },
-    {
-      authors: "Y. Wang, X. Wang, <b>Zhuobin Huang</b>, C. He, Y. Zhang, S. Xu",
-      title: "NeuralMon: Graph Neural Network for Flow Measurement Allocation",
-      venue: "IEEE GLOBECOM, 2021",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://ieeexplore.ieee.org/abstract/document/9685761/" }]
+      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2302.14417" }]
     },
     {
       authors: "Y. Wang, X. Wang, <b>Z. Huang</b>, W. Li, S. Xu",
       title: "Joint Optimization of Dynamic Resource Allocation and Packet Scheduling for Virtual Switches in Cognitive Internet of Vehicles",
       venue: "EURASIP Journal on Advances in Signal Processing, 2022",
       links: [{ label: { en: "Paper", zh: "论文" }, href: "https://asp-eurasipjournals.springeropen.com/articles/10.1186/s13634-022-00862-7" }]
+    },
+    {
+      authors: "Y. Wang, X. Wang, <b>Zhuobin Huang</b>, C. He, Y. Zhang, S. Xu",
+      title: "NeuralMon: Graph Neural Network for Flow Measurement Allocation",
+      venue: "IEEE GLOBECOM, 2021",
+      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://ieeexplore.ieee.org/abstract/document/9685761/" }]
     }
   ],
 
