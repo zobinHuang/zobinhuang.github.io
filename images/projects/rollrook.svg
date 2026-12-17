@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+<style>
+.code { font: 22px Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.num { font: 17px Menlo, Consolas, monospace; fill: #999999; }
+.ui { font: 17px Verdana, sans-serif; fill: #999999; }
+.val { font: bold 20px Menlo, Consolas, monospace; }
+.why { font: 17px Verdana, sans-serif; fill: #555; }
+.ctxt { font: 14px Verdana, sans-serif; fill: #444; }
+.ctxt.mono { font: 14px Menlo, Consolas, monospace; fill: #666; }
+.ctxt.key { font-weight: bold; fill: #1d1a19; }
+.bar { animation: bar 9s ease-in-out infinite; }
+@keyframes bar { 0% { transform: translateY(0px); }
+28% { transform: translateY(0px); }
+31% { transform: translateY(44px); }
+60% { transform: translateY(44px); }
+63% { transform: translateY(88px); }
+100% { transform: translateY(88px); } }
+.bp { animation: bp 9s ease-out infinite; transform-origin: 18px 129px; }
+@keyframes bp {
+  0%, 30% { transform: scale(1); }
+  33% { transform: scale(1.5); }
+  37%, 100% { transform: scale(1); }
+}
+.halted { animation: halt 9s linear infinite; }
+@keyframes halt {
+  0%, 30.9% { opacity: 0; }
+  31%, 60% { opacity: 1; }
+  60.1%, 100% { opacity: 0; }
+}
+.dimmed { animation: dimmed 9s ease infinite; }
+@keyframes dimmed {
+  0%, 56% { opacity: 1; }
+  60%, 93% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+.branch { stroke-dasharray: 1; stroke-dashoffset: 1; animation: branch 9s ease infinite; }
+@keyframes branch {
+  0%, 54% { stroke-dashoffset: 1; opacity: 0; }
+  55% { stroke-dashoffset: 1; opacity: 1; }
+  61%, 93% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.thread { stroke-dasharray: 1; stroke-dashoffset: 1; animation: thread 9s ease infinite; }
+@keyframes thread {
+  0%, 37% { stroke-dashoffset: 1; opacity: 0; }
+  38% { stroke-dashoffset: 1; opacity: 1; }
+  44%, 58% { stroke-dashoffset: 0; opacity: 1; }
+  63%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+@keyframes decision {
+  0%, 36.99% { opacity: 0; }
+  39%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.decision { animation: decision 9s ease infinite; }
+@keyframes reason {
+  0%, 43.99% { opacity: 0; }
+  46%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.reason { animation: reason 9s ease infinite; }
+@keyframes read {
+  0%, 36.99% { opacity: 0; }
+  39%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.read { animation: read 9s ease infinite; }
+@keyframes done {
+  0%, 75.99% { opacity: 0; }
+  78%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.done { animation: done 9s ease infinite; }
+@keyframes ctx4 {
+  0%, 12.99% { opacity: 0; }
+  15.0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ctx4 { animation: ctx4 9s ease infinite; }
+@keyframes ctx5 {
+  0%, 14.59% { opacity: 0; }
+  16.6%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ctx5 { animation: ctx5 9s ease infinite; }
+@keyframes ctx6 {
+  0%, 16.189999999999998% { opacity: 0; }
+  18.2%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ctx6 { animation: ctx6 9s ease infinite; }
+@keyframes ctx7 {
+  0%, 17.79% { opacity: 0; }
+  19.8%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ctx7 { animation: ctx7 9s ease infinite; }
+@keyframes ctx8 {
+  0%, 19.389999999999997% { opacity: 0; }
+  21.4%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ctx8 { animation: ctx8 9s ease infinite; }
+@keyframes ctx9 {
+  0%, 32.99% { opacity: 0; }
+  35.0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ctx9 { animation: ctx9 9s ease infinite; }
+@keyframes ctx10 {
+  0%, 48.99% { opacity: 0; }
+  51.0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ctx10 { animation: ctx10 9s ease infinite; }
+@keyframes ctx11 {
+  0%, 68.99% { opacity: 0; }
+  71.0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ctx11 { animation: ctx11 9s ease infinite; }
+@keyframes mark1 {
+  0%, 12.99% { opacity: 0; }
+  14% { opacity: 1; }
+  27% { opacity: 1; }
+  31%, 100% { opacity: 0; }
+}
+.mark1 { animation: mark1 9s ease infinite; }
+@keyframes mark2 {
+  0%, 32.99% { opacity: 0; }
+  34% { opacity: 1; }
+  47% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.mark2 { animation: mark2 9s ease infinite; }
+@keyframes mark3 {
+  0%, 48.99% { opacity: 0; }
+  50% { opacity: 1; }
+  63% { opacity: 1; }
+  67%, 100% { opacity: 0; }
+}
+.mark3 { animation: mark3 9s ease infinite; }
+@keyframes mark4 {
+  0%, 68.99% { opacity: 0; }
+  70% { opacity: 1; }
+  83% { opacity: 1; }
+  87%, 100% { opacity: 0; }
+}
+.mark4 { animation: mark4 9s ease infinite; }</style>
+<defs><marker id="head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker></defs>
+<rect width="600" height="360" fill="#ffffff"/>
+<rect width="600" height="36" fill="#f4f4f4"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text class="ui" x="84" y="24">fix.runa</text>
+<text class="ui" x="386" y="24">session</text>
+<line x1="372" y1="36" x2="372" y2="360" stroke="#e2e2e2" stroke-width="1.5"/>
+<g class="bar"><rect x="0" y="63" width="372" height="40" fill="#000" opacity="0.06"/><rect x="0" y="63" width="4" height="40" fill="#111111"/></g>
+<circle class="bp" cx="18" cy="129" r="7" fill="#d64535"/>
+<g class="halted"><rect x="354" y="115" width="4" height="16" fill="#111111"/><rect x="361" y="115" width="4" height="16" fill="#111111"/></g>
+<text class="code" x="52" y="92" xml:space="preserve"><tspan fill="#1d1a19">log = </tspan><tspan fill="#1f5fbf">Sh</tspan><tspan fill="#1d1a19">(</tspan><tspan fill="#2f7d3a">&quot;make test&quot;</tspan><tspan fill="#1d1a19">)</tspan></text>
+<text class="num" x="38" y="92" text-anchor="end">1</text>
+<text class="code" x="52" y="136" xml:space="preserve"><tspan fill="#a626a4">if </tspan><tspan fill="#1f5fbf">Ask</tspan><tspan fill="#1d1a19">(</tspan><tspan fill="#2f7d3a">&quot;Reproduces?&quot;</tspan><tspan fill="#1d1a19">):</tspan></text>
+<text class="num" x="38" y="136" text-anchor="end">2</text>
+<text class="code" x="52" y="180" xml:space="preserve"><tspan fill="#1d1a19">  </tspan><tspan fill="#1f5fbf">Do</tspan><tspan fill="#1d1a19">(</tspan><tspan fill="#2f7d3a">&quot;Fix it&quot;</tspan><tspan fill="#1d1a19">)</tspan></text>
+<text class="num" x="38" y="180" text-anchor="end">3</text>
+<text class="code dimmed" x="52" y="224" xml:space="preserve"><tspan fill="#a626a4">else</tspan><tspan fill="#1d1a19">: </tspan><tspan fill="#1f5fbf">Do</tspan><tspan fill="#1d1a19">(</tspan><tspan fill="#2f7d3a">&quot;Close it&quot;</tspan><tspan fill="#1d1a19">)</tspan></text>
+<text class="num" x="38" y="224" text-anchor="end">4</text>
+<path class="branch" pathLength="1" d="M 58 142 C 58 168, 62 172, 76 172" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#head)"/>
+<g class="done"><circle cx="252" cy="172" r="11" fill="#2aa952"/><path d="M 246 172 l 4 4 l 7.5 -8.5" fill="none" stroke="#fff" stroke-width="2.6"/></g>
+<g class="decision"><rect x="38" y="268" width="3" height="58" fill="#1d1a19"/><text x="52" y="290"><tspan class="ui">decision</tspan><tspan class="val" fill="#1d1a19" dx="12">True</tspan></text></g>
+<text class="reason why" x="52" y="318">because 3 tests failed</text>
+<rect class="read" x="380" y="229" width="204" height="23" rx="3" fill="#e6e6e6"/>
+<text class="ctxt" x="386" y="62">Fix issue #42: login</text>
+<text class="ctxt" x="386" y="85">crashes on an empty</text>
+<text class="ctxt" x="386" y="108">password. Run the tests</text>
+<text class="ctxt" x="386" y="131">before changing code.</text>
+<text class="ctxt ctx4 mono" x="386" y="154">$ make test</text>
+<text class="ctxt ctx5 mono" x="386" y="177">test_login ..... FAIL</text>
+<text class="ctxt ctx6 mono" x="386" y="200">test_empty ..... FAIL</text>
+<text class="ctxt ctx7 mono" x="386" y="223">test_reset ..... FAIL</text>
+<text class="ctxt ctx8 key mono" x="386" y="246">3 tests failed</text>
+<text class="ctxt ctx9" x="386" y="269">Does it reproduce?</text>
+<text class="ctxt ctx10" x="386" y="292">Yes, it fails on main.</text>
+<text class="ctxt ctx11" x="386" y="315">Fix it, then commit.</text>
+<path class="thread" pathLength="1" d="M 380 240 C 322 240, 282 283, 204 283" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#head)"/>
+<rect class="mark1" x="378" y="138" width="3" height="111" fill="#1d1a19"/>
+<rect class="mark2" x="378" y="253" width="3" height="19" fill="#1d1a19"/>
+<rect class="mark3" x="378" y="276" width="3" height="19" fill="#1d1a19"/>
+<rect class="mark4" x="378" y="299" width="3" height="19" fill="#1d1a19"/>
+</svg>

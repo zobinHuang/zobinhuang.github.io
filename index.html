@@ -8,12 +8,12 @@
   <title>Zhuobin Huang</title>
   <meta name="description" content="Zhuobin Huang, PhD student at National University of Singapore.">
   <link rel="icon" href="images/me.jpg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=61">
 </head>
 <body>
   <main>
     <nav class="topbar">
-      <span class="name" data-text="name"></span>
+      <span class="name">Zhuobin Huang <span class="name-zh" lang="zh-CN">黄卓彬</span></span>
       <span class="switch">
         <a href="#" data-lang="en">English</a>
         <a href="#" data-lang="zh">中文</a>
@@ -21,7 +21,10 @@
     </nav>
 
     <section class="intro">
-      <img class="portrait" src="images/me.jpg" alt="Zhuobin Huang">
+      <div class="side">
+        <img class="portrait" src="images/me.jpg" alt="Zhuobin Huang">
+        <p class="address" data-text="address"></p>
+      </div>
       <div>
         <div id="bio"></div>
         <p id="contact" class="contacts"></p>
@@ -29,8 +32,15 @@
     </section>
 
     <section>
-      <h2 data-text="projectsTitle"></h2>
-      <div id="projects"></div>
+      <h2 data-text="buildingTitle"></h2>
+      <div class="carousel" id="building">
+        <div class="carousel-track"></div>
+        <div class="carousel-nav">
+          <a href="#" class="carousel-prev" aria-label="Previous">&larr;</a>
+          <span class="carousel-count"></span>
+          <a href="#" class="carousel-next" aria-label="Next">&rarr;</a>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -39,17 +49,28 @@
     </section>
 
     <section>
+      <h2 data-text="projectsTitle"></h2>
+      <div id="projects"></div>
+    </section>
+
+    <section>
       <h2 data-text="papersTitle"></h2>
+      <p class="papers-note" data-text="papersNote"></p>
       <ol id="papers"></ol>
     </section>
 
     <footer>
-      <p><a id="legacy" href="https://zobinhuang.github.io/" target="_blank" rel="noopener noreferrer" data-text="legacy"></a></p>
+      <p class="colophon">&copy; 2017-2027 Zhuobin Huang &middot; <a href="https://hzobin.com/">hzobin.com</a></p>
+      <a id="legacy" href="https://legacy.hzobin.com/" target="_blank" rel="noopener noreferrer">
+        <svg class="crt" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5.5" y="6" width="13" height="8" rx="1" fill="currentColor" opacity=".18"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span data-text="legacy"></span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
     </footer>
   </main>
 
   <noscript><p>Please enable JavaScript to view this page.</p></noscript>
-  <script src="content.js"></script>
-  <script src="main.js"></script>
+  <script src="content.js?v=61"></script>
+  <script src="main.js?v=61"></script>
 </body>
 </html>

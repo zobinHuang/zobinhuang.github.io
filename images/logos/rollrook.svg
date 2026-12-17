@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 93 100">
+  <style>.ink{fill:#17161C}</style>
+  <defs><mask id="gap" maskUnits="userSpaceOnUse" x="-10" y="-10" width="113" height="120"><rect x="-10" y="-10" width="113" height="120" fill="#fff"/><path d="M0 14H14V86H0Z M14 14H28A17 17 0 0 1 33.97 46.92L53 86H38.5L20.00 48H14Z M14 25.5V36.5H28A5.5 5.5 0 0 0 28 25.5Z" transform="translate(36 0)" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask></defs>
+  <path class="ink" d="M0 14H14V86H0Z M14 14H28A17 17 0 0 1 33.97 46.92L53 86H38.5L20.00 48H14Z M14 25.5V36.5H28A5.5 5.5 0 0 0 28 25.5Z" transform="translate(4 0)" mask="url(#gap)"/>
+  <path fill="#E39A2D" d="M0 14H14V86H0Z M14 14H28A17 17 0 0 1 33.97 46.92L53 86H38.5L20.00 48H14Z M14 25.5V36.5H28A5.5 5.5 0 0 0 28 25.5Z" transform="translate(36 0)"/>
+</svg>

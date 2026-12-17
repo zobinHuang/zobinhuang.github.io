@@ -3,6 +3,14 @@
 
 * { box-sizing: border-box; }
 
+/* Zhuque Fangsong (SIL Open Font License, see fonts/), cut down to the three
+   characters of my Chinese name. */
+@font-face {
+  font-family: "Zhuque Fangsong Name";
+  src: url("fonts/zhuque-fangsong-name.woff") format("woff");
+  font-display: swap;
+}
+
 html { background: #fff; color: #000; }
 
 body {
@@ -19,17 +27,37 @@ main {
   padding: 48px 24px 80px;
 }
 
-/* Every link is a small bordered box; it turns black when pointed at. */
-a {
-  color: #000;
+/* Links inside running text are plain underlined words. */
+a { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+a:hover, a:focus-visible { text-decoration-thickness: 2px; outline: none; }
+
+/* Buttons: raised boxes with a solid shadow, in the style of the early web.
+   Pointed at, they turn black and press down into their shadow. This covers the
+   language switch, contacts, link rows, the carousel arrows and the legacy link. */
+.switch a, .contact, .links a, .carousel-nav a, #legacy {
   text-decoration: none;
   border: 1px solid #000;
-  padding: 0 6px;
+  border-radius: 4px;
+  background: #fff;
+  color: #000;
   white-space: nowrap;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  box-shadow: 3px 3px 0 #000;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
 }
-a:hover, a:focus-visible { background: #000; color: #fff; outline: none; }
+.switch a:hover, .switch a:focus-visible,
+.contact:hover, .contact:focus-visible,
+.links a:hover, .links a:focus-visible,
+.carousel-nav a:hover, .carousel-nav a:focus-visible,
+#legacy:hover, #legacy:focus-visible {
+  background: #000; color: #fff; outline: none;
+  transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000;
+}
+/* Small buttons get a smaller shadow. */
+.links.inline a, .slide-text .links a, #papers .links a, #papers .links .badge { box-shadow: 2px 2px 0 #000; }
+.links.inline a:hover, .slide-text .links a:hover, #papers .links a:hover,
+.links.inline a:focus-visible, .slide-text .links a:focus-visible, #papers .links a:focus-visible {
+  transform: translate(1px, 1px); box-shadow: 1px 1px 0 #000;
+}
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
 .links a { padding: 2px 10px; }
 
@@ -50,9 +78,14 @@ p { margin: 0 0 1em; }
   margin-bottom: 40px;
 }
 .topbar .name { font-weight: bold; font-size: 1.25em; }
-.switch { display: flex; gap: 8px; }
+.topbar .name-zh {
+  font-family: "Zhuque Fangsong Name", "STFangsong", "FangSong", "仿宋", serif;
+  font-weight: normal;
+  margin-left: 0.4em;
+}
+.switch { display: flex; gap: 10px; }
 .switch a { padding: 2px 10px; }
-.switch a.current { background: #000; color: #fff; }
+.switch a.current { background: #000; color: #fff; transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
 
 .intro {
   display: grid;
@@ -61,13 +94,14 @@ p { margin: 0 0 1em; }
   align-items: start;
 }
 .portrait { width: 180px; height: 180px; object-fit: cover; display: block; }
+.address { margin: 12px 0 0; line-height: 1.5; }
 
 h1, h2, h3, .topbar .name { font-family: Georgia, "Times New Roman", "SimSun", "宋体", "Songti SC", serif; }
 
 .nowrap { white-space: nowrap; }
 .logo { height: 1em; width: auto; vertical-align: middle; margin: 0 1px 0 0; position: relative; top: -2px; }
 
-.contacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.contacts { display: flex; flex-wrap: wrap; gap: 10px; }
 .contact { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; }
 .icon { display: inline-block; width: 1.1em; height: 1.1em; }
 .icon svg { width: 100%; height: 100%; display: block; }
@@ -80,24 +114,136 @@ h1, h2, h3, .topbar .name { font-family: Georgia, "Times New Roman", "SimSun", "
   margin-bottom: 2.4em;
 }
 .project-images { display: grid; gap: 12px; }
-.project-images img, .project-images video { width: 100%; display: block; border: 1px solid #000; }
+.project-images img, .project-images video { width: 100%; display: block; }
 
 #news { list-style: none; padding: 0; margin: 0; }
-#news li { margin-bottom: 1.2em; }
+#news li { display: grid; grid-template-columns: 100px 1fr; column-gap: 18px; }
 #news li p { margin: 0 0 0.6em; }
-.news-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.news-images img { width: 100%; display: block; border: 1px solid #000; }
+#news li p.news-date { margin: 0; padding-top: 1px; font-family: Georgia, "Times New Roman", "SimSun", "宋体", "Songti SC", serif; text-align: right; white-space: nowrap; }
+.news-body { position: relative; border-left: 1px solid #000; padding: 0 0 1.4em 20px; }
+.news-body::before { content: ""; position: absolute; left: -5px; top: 0.45em; width: 7px; height: 7px; border: 1px solid #000; border-radius: 50%; background: #fff; }
+#news li:last-child .news-body { padding-bottom: 0; }
+#news li p.partners-title { margin: 0.2em 0 0.5em; color: #666; }
+#news .partners { list-style: none; padding: 0; margin: 0 0 0.6em; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+#news .partners li { display: inline-flex; align-items: center; gap: 7px; font-weight: bold; }
+#news .partners img { width: 20px; height: 20px; object-fit: contain; }
+#news .partners img.wordmark { width: auto; height: 15px; }
+#news .partners img.wordmark[src*="intel"] { height: 22px; }
+.news-images { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.news-images img { width: 100%; display: block; }
+.news-images figure { margin: 0; }
+.news-images figcaption { margin-top: 0.4em; text-align: center; color: #666; }
+.links.inline { display: inline-flex; margin-left: 4px; vertical-align: baseline; }
+.links.inline a { padding: 0 5px; line-height: 1.3; }
 
 #papers { padding-left: 1.4em; margin: 0; }
-#papers li { margin-bottom: 0.8em; }
-#papers .links { display: inline-flex; margin-left: 4px; }
-#papers .links a { padding: 0 8px; }
+#papers li { margin-bottom: 1.1em; }
+.papers-note { margin: -0.4em 0 1em; }
+/* Paper titles: in the heading serif, underlined, linking to the paper. */
+.paper-title {
+  font-family: Georgia, "Times New Roman", "SimSun", "宋体", "Songti SC", serif;
+  font-size: 1.05em;
+  font-weight: normal;
+  letter-spacing: -0.01em;
+  color: #000;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a.paper-title:hover, a.paper-title:focus-visible { text-decoration-thickness: 2px; }
+.paper-authors { display: block; }
+#papers .links { display: inline-flex; gap: 8px; }
+.paper-badges { display: block; margin-top: 4px; }
+/* Paper badges: the venue in deep blue, arXiv in arXiv red, code in light grey. */
+#papers .links a, #papers .links .badge {
+  border: none;
+  border-radius: 3px;
+  padding: 1px 7px;
+  font-size: 0.8em;
+  line-height: 1.5;
+  font-weight: bold;
+  background: #1f3a5f;
+  color: #fff;
+}
+#papers .links a[href*="arxiv.org"] { background: #b31b1b; }
+#papers .links a[href*="marscompute.ai"] { background: #e8622c; }
+#papers .links a[href*="github.com"] { background: #e6e6e6; color: #000; font-weight: normal; }
+#papers .links a:hover, #papers .links a:focus-visible { background: #000; color: #fff; }
+#papers .links .badge.award { background: #b8860b; color: #fff; }
 
-footer { margin-top: 4em; padding-top: 1.2em; border-top: 1px solid #000; }
-footer a { padding: 2px 10px; }
+footer {
+  margin-top: 4em; padding-top: 1.4em; border-top: 1px solid #000;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+footer .colophon { margin: 0; white-space: nowrap; }
+#legacy { white-space: nowrap; }
+/* The way back to the old site, with a little monitor. */
+#legacy { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; }
+#legacy .crt { width: 1.2em; height: 1.2em; flex: none; }
+#legacy .arrow { transition: transform .12s ease; }
+#legacy:hover .arrow { transform: translate(2px, -2px); }
+
+/* What I am building: a short strip that shows one slide at a time. */
+.carousel { overflow: hidden; }
+.carousel-track { display: flex; transition: transform 0.6s ease; }
+.slide {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+  height: 200px;
+}
+.slide-media img, .slide-media video { width: 300px; height: 180px; object-fit: cover; display: block; }
+.slide-text h3 { margin-bottom: 0.3em; display: flex; align-items: center; gap: 8px; }
+.slide-logo { height: 1.3em; width: auto; }
+.slide-text p { margin: 0 0 0.6em; }
+.slide-text .links a { padding: 0 8px; }
+.carousel-nav { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 8px; padding: 0 4px 4px 0; }
+.carousel-nav a { padding: 0 10px; }
 
 @media (max-width: 600px) {
-  .intro { grid-template-columns: 1fr; }
+  #news li { grid-template-columns: 1fr; }
+  #news li p.news-date { text-align: left; margin-bottom: 0.3em; font-weight: bold; }
+  footer { flex-direction: column; align-items: flex-start; }
+  .slide { grid-template-columns: 1fr; height: auto; }
+  .slide-media img, .slide-media video { width: 100%; }
+  .intro { grid-template-columns: 1fr; gap: 20px; }
   .portrait { width: 140px; height: 140px; }
   .project { grid-template-columns: 1fr; }
+
+  /* Phones: tighter margins, the name kept on one line, the portrait beside
+     the address, the contacts as a two by two grid. */
+  main { padding: 28px 18px 56px; }
+  h2 { margin: 2em 0 0.9em; }
+  .topbar { align-items: center; gap: 12px; margin-bottom: 28px; }
+  .topbar .name { white-space: nowrap; font-size: 1.15em; }
+  .switch { gap: 8px; flex: none; }
+  .switch a { padding: 1px 8px; }
+  .intro .side { display: flex; align-items: flex-end; gap: 16px; }
+  .portrait { width: 112px; height: 112px; flex: none; }
+  .address { margin: 0; font-size: 0.93em; }
+  .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .contact { justify-content: center; padding: 4px 10px; }
+  .slide-media img, .slide-media video { height: auto; aspect-ratio: 5 / 3; }
+  .carousel-nav { margin-top: 12px; }
+  #news .partners { gap: 8px 18px; }
+  .news-images { gap: 8px; }
+  #legacy { align-self: stretch; font-size: 0.87em; padding: 6px 10px; }
+  #legacy span[data-text] { flex: 1; }
 }
+.logo[src*="marscompute"] { height: 1.3em; top: -1px; }
+
+/* Email address popover */
+.contacts { position: relative; }
+#mail-pop {
+  position: absolute;
+  z-index: 10;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #000;
+  line-height: 0;
+}
+#mail-pop img { display: block; }

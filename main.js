@@ -87,13 +87,87 @@
   }
 
   // A picture path, or { video, poster } for a silent looping animation.
-  function mediaHTML(m, alt) {
+  // once: a video in the carousel plays through one time and is started by the carousel.
+  function mediaHTML(m, alt, once) {
     if (typeof m === "string") return `<img src="${esc(m)}" alt="${esc(alt)}" loading="lazy">`;
-    return `<video src="${esc(m.video)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} autoplay muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video>`;
+    const play = once ? "" : " autoplay loop";
+    return `<video src="${esc(m.video)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""}${play} muted playsinline preload="metadata" aria-label="${esc(alt)}"></video>`;
   }
 
   function endWithPeriod(s) {
     return /[.?!]$/.test(s) ? s : s + ".";
+  }
+
+  // "What I am building": one slide at a time. A video slide turns when its
+  // video has played to the end; a picture or a looping animation turns after
+  // a few seconds. Nothing turns while the pointer is over it.
+  const SLIDE_SECONDS = 7;
+  const carousel = { i: 0, timer: null, hover: false, pending: false };
+
+  function renderBuilding(lang) {
+    const box = document.getElementById("building");
+    box.querySelector(".carousel-track").innerHTML = SITE.building.map(b => `
+      <article class="slide">
+        <div class="slide-media">${mediaHTML(b.media, t(b.title, lang), true)}</div>
+        <div class="slide-text">
+          <h3>${b.logo ? `<img class="slide-logo" src="${esc(b.logo)}" alt="">` : ""}${t(b.title, lang)}</h3>
+          <p>${t(b.text, lang)}</p>
+          ${b.links && b.links.length ? `<p class="links">${linksHTML(b.links, lang)}</p>` : ""}
+        </div>
+      </article>`).join("");
+    box.querySelectorAll(".slide video").forEach(v => {
+      v.addEventListener("ended", () => { if (v === currentVideo()) advance(); });
+      // A video that cannot play falls back to the timer.
+      v.addEventListener("error", () => { if (v === currentVideo()) armTimer(); });
+    });
+    showSlide(carousel.i);
+  }
+
+  function showSlide(i) {
+    const n = SITE.building.length;
+    carousel.i = (i + n) % n;
+    const box = document.getElementById("building");
+    box.querySelector(".carousel-track").style.transform = `translateX(-${carousel.i * 100}%)`;
+    box.querySelector(".carousel-count").textContent = `${carousel.i + 1} / ${n}`;
+    armSlide();
+  }
+
+  function currentVideo() {
+    const slide = document.querySelectorAll("#building .slide")[carousel.i];
+    return slide ? slide.querySelector("video") : null;
+  }
+
+  // Start the slide now shown: its video from the beginning, or the timer.
+  function armSlide() {
+    clearTimeout(carousel.timer);
+    carousel.pending = false;
+    const v = currentVideo();
+    document.querySelectorAll("#building .slide video").forEach(o => { if (o !== v) o.pause(); });
+    if (v) {
+      v.currentTime = 0;
+      const p = v.play();
+      if (p) p.catch(() => armTimer());
+      // In case "ended" never comes, turn a little after the video's length.
+      const backup = () => {
+        if (v !== currentVideo() || !isFinite(v.duration)) return;
+        clearTimeout(carousel.timer);
+        carousel.timer = setTimeout(advance, (v.duration + 2) * 1000);
+      };
+      if (v.readyState >= 1) backup(); else v.addEventListener("loadedmetadata", backup, { once: true });
+    } else {
+      armTimer();
+    }
+  }
+
+  function armTimer() {
+    clearTimeout(carousel.timer);
+    carousel.timer = setTimeout(advance, SLIDE_SECONDS * 1000);
+  }
+
+  function advance() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (carousel.hover) { carousel.pending = true; return; }
+    showSlide(carousel.i + 1);
   }
 
   function render(lang) {
@@ -109,6 +183,8 @@
     hardenLinks(bio);
 
     document.getElementById("contact").innerHTML = contactHTML(lang);
+
+    renderBuilding(lang);
 
     document.getElementById("projects").innerHTML = SITE.projects.map(p => `
       <article class="project">
@@ -127,34 +203,73 @@
       const date = t(n.date, lang);
       return `
       <li>
-        <p>${date ? `<b>${esc(date)}</b> ` : ""}${t(n.text, lang)}</p>
-        ${n.links && n.links.length ? `<p class="links">${linksHTML(n.links, lang)}</p>` : ""}
+        <p class="news-date">${esc(date)}</p>
+        <div class="news-body">
+        ${n.text ? `<p>${withLogos(t(n.text, lang))}${n.links && n.links.length ? ` <span class="links inline">${linksHTML(n.links, lang)}</span>` : ""}</p>` : ""}
+        ${n.partners ? `<p class="partners-title">${esc(t(n.partnersTitle, lang))}</p><ul class="partners">${
+          n.partners.map(p => p.wordmark
+            ? `<li><img class="wordmark" src="${esc(p.logo)}" alt="${esc(p.name)}"></li>`
+            : `<li><img src="${esc(p.logo)}" alt="" width="20" height="20">${esc(p.name)}</li>`).join("")
+        }</ul>` : ""}
         ${n.images && n.images.length ? `<div class="news-images">${
-          n.images.map(src => mediaHTML(src, "")).join("")
+          n.images.map(im => {
+            if (typeof im === "string") return `<figure>${mediaHTML(im, "")}</figure>`;
+            const cap = t(im.caption, lang);
+            return `<figure>${mediaHTML(im.src, cap.replace(/\n/g, " "))}${cap ? `<figcaption>${esc(cap).replace(/\n/g, "<br>")}</figcaption>` : ""}</figure>`;
+          }).join("")
         }</div>` : ""}
+        </div>
       </li>`;
     }).join("");
     hardenLinks(news);
 
-    document.getElementById("papers").innerHTML = SITE.papers.map(p => `
+    document.getElementById("papers").innerHTML = SITE.papers.map(p => {
+      const first = (p.links || []).find(l => l.href);
+      const title = first
+        ? linkHTML(first.href, esc(p.title)).replace("<a ", '<a class="paper-title" ')
+        : `<span class="paper-title">${esc(p.title)}</span>`;
+      const items = (p.links || []).map(l => l.href
+        ? linkHTML(l.href, esc(t(l.label, lang)))
+        : `<span class="badge">${esc(t(l.label, lang))}</span>`);
+      // An award sits right after the venue badge.
+      if (p.note) items.splice(1, 0, `<span class="badge award">${esc(t(p.note, lang))}</span>`);
+      const badges = items.length ? `<span class="links">${items.join("")}</span>` : "";
+      return `
       <li>
-        ${[p.title, p.authors, p.venue].map(endWithPeriod).join(" ")}
-        ${p.links && p.links.length ? `<span class="links">${linksHTML(p.links, lang)}</span>` : ""}
-      </li>`).join("");
+        ${title}
+        <span class="paper-authors">${endWithPeriod(p.authors)}</span>
+        ${badges ? `<span class="paper-badges">${badges}</span>` : ""}
+      </li>`;
+    }).join("");
 
     document.querySelectorAll("[data-lang]").forEach(a => {
       a.classList.toggle("current", a.dataset.lang === lang);
     });
   }
 
-  // The email address is joined only when someone clicks it.
-  document.getElementById("contact").addEventListener("click", e => {
+  // The email button shows the address as a picture, so it is never page text.
+  const contactEl = document.getElementById("contact");
+  const closeMail = () => {
+    const pop = document.getElementById("mail-pop");
+    if (pop) pop.remove();
+  };
+  contactEl.addEventListener("click", e => {
     const a = e.target.closest("[data-mail]");
     if (!a) return;
     e.preventDefault();
-    const m = SITE.contact[Number(a.dataset.mail)].email;
-    location.href = "mailto:" + m.user + "@" + m.domain;
+    e.stopPropagation();
+    if (document.getElementById("mail-pop")) { closeMail(); return; }
+    const pop = document.createElement("span");
+    pop.id = "mail-pop";
+    pop.innerHTML = '<img src="images/email.png" width="186" height="22" alt="">';
+    pop.style.left = a.offsetLeft + "px";
+    pop.style.top = (a.offsetTop + a.offsetHeight + 10) + "px";
+    contactEl.appendChild(pop);
   });
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#mail-pop")) closeMail();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMail(); });
 
   document.querySelectorAll("[data-lang]").forEach(a => {
     a.addEventListener("click", e => {
@@ -166,6 +281,19 @@
       history.replaceState(null, "", url);
       render(lang);
     });
+  });
+
+  const box = document.getElementById("building");
+  box.querySelector(".carousel-prev").addEventListener("click", e => { e.preventDefault(); showSlide(carousel.i - 1); });
+  box.querySelector(".carousel-next").addEventListener("click", e => { e.preventDefault(); showSlide(carousel.i + 1); });
+  box.addEventListener("mouseenter", () => {
+    carousel.hover = true;
+    if (!currentVideo()) clearTimeout(carousel.timer);
+  });
+  box.addEventListener("mouseleave", () => {
+    carousel.hover = false;
+    if (carousel.pending) { carousel.pending = false; setTimeout(advance, 1500); }
+    else if (!currentVideo()) armTimer();
   });
 
   render(pickLang());

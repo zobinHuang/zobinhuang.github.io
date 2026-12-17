@@ -21,4 +21,4 @@ Served by GitHub Pages from the `main` branch, root folder. The `CNAME` file bin
 DNS for `hzobin.com`: four A records to 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153,
 and a CNAME record for `www` to `zobinhuang.github.io`.
 
-The legacy site stays at https://zobinhuang.github.io/.
+The legacy site lives in the zobinHuang/legacy repository, served at https://legacy.hzobin.com/.

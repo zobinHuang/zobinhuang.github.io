@@ -11,17 +11,18 @@ const SITE = {
     uestc: "images/logos/uestc.png",
     sjtu: "images/logos/sjtu.png",
     bytedance: "images/logos/bytedance.jpg",
-    oneflow: "images/logos/oneflow.png"
+    oneflow: "images/logos/oneflow.png",
+    marscompute: "images/logos/marscompute.png"
   },
 
   // One paragraph per item. Plain HTML is allowed (links, <b>), plus [[logo]] marks.
   bio: {
     en: [
-      "I am <b>Zhuobin Huang</b> (Zobin), a PhD student in the [[nus]] <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> at the National University of Singapore, advised by <a href=\"https://www.comp.nus.edu.sg/~hebs/\">Prof. Bingsheng He</a>. I work on making large GPU systems observable, so that the people who run them can see what the hardware is actually doing.",
+      "I am <b>Zhuobin Huang</b> (Zobin), a PhD candidate in the [[nus]] <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> at the National University of Singapore, advised by <a href=\"https://www.comp.nus.edu.sg/~hebs/\">Prof. Bingsheng He</a>. I work on making large GPU systems observable, so that the people who run them can see what the hardware is actually doing.",
       "Before that I received my M.Eng and B.Eng from [[uestc]] University of Electronic Science and Technology of China, advised by <a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">Prof. Shizhong Xu</a>, and worked as a research assistant at [[sjtu]] IPADS, Shanghai Jiao Tong University, advised by <a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">Prof. Xingda Wei</a>. I also interned at [[bytedance]] ByteDance and [[oneflow]] OneFlow."
     ],
     zh: [
-      "我是<b>黄卓彬</b>（Zobin），[[nus]] 新加坡国立大学 <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> 的博士生，导师是<a href=\"https://www.comp.nus.edu.sg/~hebs/\">何炳胜教授</a>。我的研究关注大规模 GPU 系统的可观测性，让运行这些系统的人能看清硬件究竟在做什么。",
+      "我是<b>黄卓彬</b>（Zobin），[[nus]] 新加坡国立大学 <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> 的博士候选人，导师是<a href=\"https://www.comp.nus.edu.sg/~hebs/\">何丙胜教授</a>。我的研究关注大规模 GPU 系统的可观测性，让运行这些系统的人能看清硬件究竟在做什么。",
       "此前我在 [[uestc]] 电子科技大学获得工学硕士与学士学位，导师是<a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">徐世中教授</a>；在 [[sjtu]] 上海交通大学 IPADS 实验室担任研究助理，导师是<a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">魏星达老师</a>。我也曾在 [[bytedance]] 字节跳动和 [[oneflow]] 一流科技实习。"
     ]
   },
@@ -36,36 +37,54 @@ const SITE = {
     { icon: "x", label: { en: "X", zh: "X" }, href: "https://x.com/HuangZobin" }
   ],
 
-  projectsTitle: { en: "What I am building", zh: "正在构建的项目" },
+  buildingTitle: { en: "What I am building", zh: "正在构建的项目" },
 
-  // Each project: a title, one paragraph and its links on the left, media on the right.
-  // Media go in images/projects/. An entry is a picture path, or
-  // { video: "x.mp4", poster: "x.jpg" } for a looping animation.
-  projects: [
+  // Shown one at a time in a strip that turns on its own; keep each paragraph short.
+  // media is one picture path, or { video, poster }.
+  building: [
     {
       title: { en: "Xtrace", zh: "Xtrace" },
-      media: [{ video: "images/projects/xtrace.mp4", poster: "images/projects/xtrace-poster.webp" }],
+      media: { video: "images/projects/xtrace.mp4", poster: "images/projects/xtrace-poster.webp" },
       text: {
-        en: "High fidelity tracing inside GPU kernels. Xtrace splices tracing instructions into the kernel binary, so a code agent can see where a kernel actually stalls, instruction by instruction, and fix it. It is part of G-Watch, a toolbox for agentic GPU kernel optimization, and its commercial version is MarsTrace.",
-        zh: "高保真的 GPU Kernel 内部追踪。Xtrace 在二进制层面把追踪指令拼接进 Kernel，让代码智能体能逐条指令看清 Kernel 究竟卡在哪里，再动手优化。它是面向智能体 GPU Kernel 优化的工具箱 G-Watch 的一部分，商业版本是 MarsTrace。"
+        en: "High fidelity tracing inside GPU kernels. Xtrace splices tracing instructions into the kernel binary, so a code agent can see where a kernel actually stalls, instruction by instruction, and fix it.",
+        zh: "高保真的 GPU Kernel 内部追踪。Xtrace 在二进制层面把追踪指令拼接进 Kernel，让代码智能体能逐条指令看清 Kernel 究竟卡在哪里，再动手优化。"
       },
       links: [
         { label: { en: "Website", zh: "网站" }, href: "https://g-watch.github.io/" },
-        { label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2609.28769" },
+        { label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2609.28769" }
+      ]
+    },
+    {
+      title: { en: "Mars Compute", zh: "Mars Compute" },
+      logo: "images/logos/marscompute.png",
+      media: "images/projects/nvl72.svg",
+      text: {
+        en: "AI native infrastructure that improves itself, from silicon to API to applications. We serve open models through one API, build the tools that trace and tune GPU kernels, such as MarsTrace, and ship AI products on top.",
+        zh: "能自我改进的 AI 原生基础设施，从芯片到 API 再到应用。我们通过一个 API 提供开源模型服务，构建追踪与调优 GPU Kernel 的工具（如 MarsTrace），并在其上打造 AI 产品。"
+      },
+      links: [
+        { label: { en: "Website", zh: "网站" }, href: "https://marscompute.ai/" },
         { label: { en: "MarsTrace", zh: "MarsTrace" }, href: "https://marscompute.ai/marstrace" }
       ]
     },
     {
       title: { en: "RollRook", zh: "RollRook" },
-      media: ["images/projects/rollrook.jpg"],
+      logo: "images/logos/rollrook.svg",
+      media: "images/projects/rollrook.svg",
       text: {
-        en: "A console for directing a fleet of code agents across machines, from one Mac. Agents work in teams, and their playbooks are written in Runa, the only code you write in the agent era.",
-        zh: "一个在 Mac 上指挥一整支代码智能体舰队的控制台，智能体分布在多台机器上，以团队协作。它们遵循的流程用 Runa 编写：智能体时代你唯一需要写的代码。"
+        en: "A console for a fleet of code agents, scripted in Runa, the only code you write in the agent era. Debug an agent like a program: trace its control flow through each decision, and its data flow through its context.",
+        zh: "指挥代码智能体舰队的控制台，流程用 Runa 编写：智能体时代你唯一需要写的代码。像调试程序一样调试智能体：沿控制流看清每个决策，沿数据流看清它上下文里的每一步。"
       },
-      links: [
-        { label: { en: "Website", zh: "网站" }, href: "https://rollrook.com/" }
-      ]
-    },
+      links: [{ label: { en: "Website", zh: "网站" }, href: "https://rollrook.com/" }]
+    }
+  ],
+
+  projectsTitle: { en: "What I have built", zh: "已构建的项目" },
+
+  // Each project: a title, one paragraph and its links on the left, media on the right.
+  // Media go in images/projects/. An entry is a picture path, or
+  // { video: "x.mp4", poster: "x.jpg" } for a looping animation.
+  projects: [
     {
       title: { en: "PhoenixOS", zh: "PhoenixOS" },
       media: [{ video: "images/projects/phoenixos.mp4", poster: "images/projects/phoenixos-poster.jpg" }],
@@ -75,7 +94,7 @@ const SITE = {
       },
       links: [
         { label: { en: "Code", zh: "代码" }, href: "https://github.com/SJTU-IPADS/PhoenixOS" },
-        { label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2405.12079" }
+        { label: { en: "Paper", zh: "论文" }, href: "https://doi.org/10.1145/3731569.3764813" }
       ]
     }
   ],
@@ -83,119 +102,164 @@ const SITE = {
   newsTitle: { en: "News", zh: "动态" },
 
   // Newest first. date is free text; leave it "" to show none.
-  // images are optional pictures shown under the line, links optional buttons.
+  // links are buttons shown right after the text. images are optional pictures
+  // under it: a path, or { src, caption } for a picture with a title under it.
+  // In a caption, \n starts a new line.
   news: [
     {
-      date: { en: "", zh: "" }, // TODO date
+      date: { en: "Nov 2026", zh: "2026 年 11 月" },
       text: {
         en: "Released <a href=\"https://marscompute.ai/marstrace\">MarsTrace</a>, the commercial version of Xtrace. Welcome to try it!",
         zh: "发布了 Xtrace 的商业版本 <a href=\"https://marscompute.ai/marstrace\">MarsTrace</a>，欢迎试用！"
-      }
+      },
+      partnersTitle: { en: "Partners we are talking with", zh: "正在洽谈的合作伙伴" },
+      partners: [
+        { name: "Meta", logo: "images/partners/meta.svg" },
+        { name: "Together AI", logo: "images/partners/together.png" },
+        { name: "AMD", logo: "images/partners/amd.svg", wordmark: true },
+        { name: "NVIDIA", logo: "images/partners/nvidia.svg" },
+        { name: "Intel", logo: "images/partners/intel.svg", wordmark: true }
+      ]
     },
     {
       date: { en: "Jul 2026", zh: "2026 年 7 月" },
       text: {
-        en: "Presented Mars Compute to the President of Singapore and the President of the National University of Singapore.",
-        zh: "向新加坡总统和新加坡国立大学校长介绍了 Mars Compute。"
+        en: "Presented [[marscompute]] Mars Compute to the <b>President of Singapore</b> and the <b>President of the National University of Singapore</b> at Capella Singapore, Sentosa.",
+        zh: "在圣淘沙嘉佩乐酒店向<b>新加坡总统</b>和<b>新加坡国立大学校长</b>介绍了 [[marscompute]] Mars Compute。"
       },
-      images: ["images/news/present-1.jpg", "images/news/present-2.jpg"],
-      links: [{ label: { en: "Press", zh: "媒体报道" }, href: "https://lnkd.in/p/gYpX75ni" }]
-    },
-    {
-      date: { en: "", zh: "" }, // TODO date, pictures to come
-      text: { en: "Meet Jeff!!", zh: "见到了 Jeff！！" }
+      images: [
+        { src: "images/news/present-1.jpg", caption: { en: "Presenting to Mr Tharman Shanmugaratnam,\nPresident of Singapore", zh: "向新加坡总统\n尚达曼先生介绍" } },
+        { src: "images/news/present-2.jpg", caption: { en: "Presenting to Prof. Tan Eng Chye,\nPresident of NUS", zh: "向新加坡国立大学校长\n陈永财教授介绍" } }
+      ],
+      links: [{ label: { en: "Press Coverage", zh: "媒体报道" }, href: "https://lnkd.in/p/gYpX75ni" }]
     },
     {
       date: { en: "Jan 2026", zh: "2026 年 1 月" },
       text: {
-        en: "Joined <a href=\"https://marscompute.ai/\">Mars Compute</a>.",
-        zh: "加入 <a href=\"https://marscompute.ai/\">Mars Compute</a>。"
+        en: "Joined [[marscompute]] <a href=\"https://marscompute.ai/\">Mars Compute</a>.",
+        zh: "加入 [[marscompute]] <a href=\"https://marscompute.ai/\">Mars Compute</a>。"
       }
     },
     {
       date: { en: "Oct 2025", zh: "2025 年 10 月" },
-      text: {
-        en: "PhoenixOS appeared at SOSP 2025.",
-        zh: "PhoenixOS 发表于 SOSP 2025。"
-      }
+      images: [{ src: "images/news/sosp-2025-2.jpg", caption: { en: "Presented PhoenixOS at SOSP 2025\nin Seoul, Korea", zh: "在韩国首尔举办的 SOSP 2025\n上介绍了 PhoenixOS" } }]
+    },
+    {
+      date: { en: "Sep 2025", zh: "2025 年 9 月" },
+      images: [{ src: "images/news/jeff-2025.jpg", caption: { en: "Met Jeff!!", zh: "见到了 Jeff！！" } }]
     },
     {
       date: { en: "Apr 2025", zh: "2025 年 4 月" },
+      images: [{ src: "images/news/lecun-2025.jpg", caption: { en: "Met Yann LeCun at ICLR 2025\nin Singapore", zh: "在新加坡举办的 ICLR 2025\n上见到了 Yann LeCun" } }]
+    },
+    {
+      date: { en: "Dec 2024", zh: "2024 年 12 月" },
       text: {
-        en: "Our paper appeared at ICLR 2025.", // TODO which paper
-        zh: "我们的论文发表于 ICLR 2025。"
+        en: "Presented PhoenixOS at the 27th ChinaSys Workshop at Tianjin University.",
+        zh: "在天津大学举办的第 27 届中国计算机系统研讨会（ChinaSys）上介绍了 PhoenixOS。"
+      },
+      images: ["images/news/chinasys-2024.jpg"]
+    },
+    {
+      date: { en: "Jul 2024", zh: "2024 年 7 月" },
+      text: {
+        en: "Joined the [[nus]] <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> at the National University of Singapore as a PhD student, under the supervision of <a href=\"https://www.comp.nus.edu.sg/~hebs/\">Prof. Bingsheng He</a>.",
+        zh: "加入 [[nus]] 新加坡国立大学 <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> 攻读博士学位，导师是<a href=\"https://www.comp.nus.edu.sg/~hebs/\">何丙胜教授</a>。"
       }
+    },
+    {
+      date: { en: "Jun 2024", zh: "2024 年 6 月" },
+      text: {
+        en: "Graduated from my master's program. Congrats to all my friends on the journey!",
+        zh: "硕士毕业。祝贺一路同行的朋友们！"
+      },
+      images: ["images/news/graduate-2024.jpg"]
+    },
+    {
+      date: { en: "Feb 2023", zh: "2023 年 2 月" },
+      text: {
+        en: "Joined [[sjtu]] IPADS at Shanghai Jiao Tong University as a research assistant, under the supervision of <a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">Prof. Xingda Wei</a>.",
+        zh: "加入 [[sjtu]] 上海交通大学 IPADS 实验室担任研究助理，导师是<a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">魏星达老师</a>。"
+      }
+    },
+    {
+      date: { en: "Aug 2022", zh: "2022 年 8 月" },
+      text: {
+        en: "Led a team that won the National First Prize in the National College Student Embedded Chip and System Design Competition.",
+        zh: "我带领的参赛队在全国大学生嵌入式芯片与系统设计竞赛中获得全国一等奖。"
+      },
+      images: ["images/news/socchina-2022.jpg"]
     }
   ],
 
   papersTitle: { en: "Papers", zh: "论文" },
+  papersNote: {
+    en: "<b>*</b> Co-first author. <b>&dagger;</b> Corresponding author.",
+    zh: "<b>*</b> 共同第一作者。<b>&dagger;</b> 通讯作者。"
+  },
 
-  // Newest first. Your own name is wrapped in <b> so it stands out.
+  // Newest first. Your own name is wrapped in <b>; * marks co-first authors,
+  // &dagger; (written as &dagger;) the corresponding author.
+  // The first button names the venue and links to the paper (leave out href if there is no link yet). note is optional (an award).
   papers: [
+    {
+      authors: "Xinyang Huang*, <b>Zhuobin Huang*</b>, Qijing Li, Junxue Zhang, Zhenghang Ren, Mengyu Ma, Han Tian, Bowen Liu, Kai Chen",
+      title: "PipeTune: An Efficient Performance Tuning Framework for Host Datapaths",
+      links: [{ label: { en: "NSDI'27", zh: "NSDI'27" } }] // TODO add the paper link once it is out
+    },
     {
       authors: "<b>Zhuobin Huang</b>, Kai Zhang, Weihao Cui, Hongshi Tan, Liang Luo, Christopher Dewan, Shen Li, Bingsheng He",
       title: "Xtrace: High-Fidelity GPU Intra-Kernel Tracing via Binary-Level Instruction Splicing",
-      venue: "arXiv, 2026",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2609.28769" }]
-    },
-    {
-      authors: "Yijun Sun, Xudong Liao, <b>Zhuobin Huang</b>, Kai Chen, Nikita Lazarev, Zhizhen Zhong",
-      title: "XM-Sparse: High-Throughput Sparse-Attention LLM Serving over Scale-up Memory Pools",
-      venue: "arXiv, 2026",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2611.22280" }]
-    },
-    {
-      authors: "Zou Qingyun, Bin Gao, <b>Zhuobin Huang</b>, Weng-Fai Wong, Tulika Mitra, Bingsheng He",
-      title: "ECO: Energy-Oriented Configuration Optimization for Attention FFN Disaggregated LLM Serving",
-      venue: "arXiv, 2026",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2610.08373" }]
+      links: [
+        { label: { en: "arXiv'26", zh: "arXiv'26" }, href: "https://arxiv.org/abs/2609.28769" },
+        { label: { en: "Commercialized as MarsTrace", zh: "已商业化为 MarsTrace" }, href: "https://marscompute.ai/marstrace" }
+      ]
     },
     {
       authors: "Xiaoze Fan, Jianhao Wang, Weihao Cui, Han Zhao, <b>Zhuobin Huang</b>, Yangjie Zhou, Yuxian Qiu, Shixuan Sun, Bingsheng He, Quan Chen, Minyi Guo",
       title: "Dissecting How Die Scaling Breaks GPU Fine-grained Scheduling",
-      venue: "arXiv, 2026",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2609.24270" }]
+      links: [{ label: { en: "arXiv'26", zh: "arXiv'26" }, href: "https://arxiv.org/abs/2609.24270" }]
     },
     {
-      authors: "Xingda Wei, <b>Zhuobin Huang</b>, Tianle Sun, Yingyi Hao, Rong Chen, Mingcong Han, Jinyu Gu, Haibo Chen",
+      authors: "Xingda Wei*, <b>Zhuobin Huang*</b>, Tianle Sun, Yingyi Hao, Rong Chen, Mingcong Han, Jinyu Gu, Haibo Chen",
       title: "PhoenixOS: Concurrent OS-level GPU Checkpoint and Restore with Validated Speculation",
-      venue: "SOSP 2025",
       links: [
-        { label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2405.12079" },
+        { label: { en: "SOSP'25", zh: "SOSP'25" }, href: "https://doi.org/10.1145/3731569.3764813" },
         { label: { en: "Code", zh: "代码" }, href: "https://github.com/SJTU-IPADS/PhoenixOS" }
       ]
     },
     {
+      authors: "Bowen Liu, Xinyang Huang, Qijing Li, <b>Zhuobin Huang</b>, Yijun Sun, Wenxue Li, Junxue Zhang, Ping Yin, Kai Chen",
+      title: "CEIO: A Cache-Efficient Network I/O Architecture for NIC-CPU Data Paths",
+      links: [{ label: { en: "SIGCOMM'25", zh: "SIGCOMM'25" }, href: "https://doi.org/10.1145/3718958.3750488" }]
+    },
+    {
       authors: "Xingda Wei, Fangming Lu, <b>Zhuobin Huang</b>, Rong Chen, Mingyu Wu, Haibo Chen",
       title: "Towards Serialization/Deserialization-free State Transfer in Serverless Workflows",
-      venue: "ACM Transactions on Computer Systems, 2025",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://dl.acm.org/doi/10.1145/3725986" }]
+      links: [{ label: { en: "TOCS'25", zh: "TOCS'25" }, href: "https://dl.acm.org/doi/10.1145/3725986" }]
     },
     {
       authors: "Fangming Lu, Xingda Wei, <b>Zhuobin Huang</b>, Rong Chen, Haibo Chen",
       title: "Serialization/Deserialization-free State Transfer in Serverless Workflows",
-      venue: "EuroSys 2024, Best Paper Award",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://dl.acm.org/doi/abs/10.1145/3627703.3629568" }]
-    },
-    {
-      authors: "Yihan Yang, <b>Zhuobin Huang</b>, Antoine Kaufmann, Jialin Li",
-      title: "Protected Data Plane OS Using Memory Protection Keys and Lightweight Activation",
-      venue: "arXiv, 2023",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://arxiv.org/abs/2302.14417" }]
+      note: { en: "Best Paper Award", zh: "最佳论文奖" },
+      links: [{ label: { en: "EuroSys'24", zh: "EuroSys'24" }, href: "https://dl.acm.org/doi/abs/10.1145/3627703.3629568" }]
     },
     {
       authors: "Y. Wang, X. Wang, <b>Z. Huang</b>, W. Li, S. Xu",
       title: "Joint Optimization of Dynamic Resource Allocation and Packet Scheduling for Virtual Switches in Cognitive Internet of Vehicles",
-      venue: "EURASIP Journal on Advances in Signal Processing, 2022",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://asp-eurasipjournals.springeropen.com/articles/10.1186/s13634-022-00862-7" }]
+      links: [{ label: { en: "EURASIP JASP'22", zh: "EURASIP JASP'22" }, href: "https://asp-eurasipjournals.springeropen.com/articles/10.1186/s13634-022-00862-7" }]
     },
     {
       authors: "Y. Wang, X. Wang, <b>Zhuobin Huang</b>, C. He, Y. Zhang, S. Xu",
       title: "NeuralMon: Graph Neural Network for Flow Measurement Allocation",
-      venue: "IEEE GLOBECOM, 2021",
-      links: [{ label: { en: "Paper", zh: "论文" }, href: "https://ieeexplore.ieee.org/abstract/document/9685761/" }]
+      links: [{ label: { en: "GLOBECOM'21", zh: "GLOBECOM'21" }, href: "https://ieeexplore.ieee.org/abstract/document/9685761/" }]
     }
   ],
+
+  address: {
+    en: "#02-17, COM3, NUS<br>11 Research Link<br>Singapore 119391",
+    zh: "新加坡国立大学<br>COM3 #02-17<br>11 Research Link<br>新加坡 119391"
+  },
 
   legacy: {
     en: "Visit my legacy site from the pre AI era",
