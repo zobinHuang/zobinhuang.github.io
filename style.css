@@ -47,6 +47,8 @@ p { margin: 0 0 1em; }
 
 h1, h2, h3, .topbar .name { font-family: Georgia, "Times New Roman", "SimSun", "宋体", "Songti SC", serif; }
 
+.logo { height: 1.4em; width: auto; vertical-align: middle; margin: 0 2px 0 0; position: relative; top: -1px; }
+
 .contacts { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .contact { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .contact:hover { text-decoration: underline; text-underline-offset: 3px; }

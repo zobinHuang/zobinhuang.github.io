@@ -64,6 +64,25 @@
     }).join("");
   }
 
+  // Turns [[name]] into that place's logo.
+  function withLogos(html) {
+    return html.replace(/\[\[(\w+)\]\]/g, (m, k) =>
+      SITE.logos && SITE.logos[k] ? `<img class="logo" src="${esc(SITE.logos[k])}" alt="">` : "");
+  }
+
+  // Links written by hand in the content get the same rules as the rest.
+  function hardenLinks(root) {
+    root.querySelectorAll("a[href]").forEach(a => {
+      const safe = safeHref(a.getAttribute("href"));
+      if (!safe) { a.replaceWith(...a.childNodes); return; }
+      a.setAttribute("href", safe);
+      if (new URL(safe).origin !== location.origin) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer nofollow";
+      }
+    });
+  }
+
   function endWithPeriod(s) {
     return /[.?!]$/.test(s) ? s : s + ".";
   }
@@ -76,8 +95,9 @@
       el.innerHTML = t(SITE[el.dataset.text], lang);
     });
 
-    document.getElementById("bio").innerHTML =
-      t(SITE.bio, lang).map(p => `<p>${p}</p>`).join("");
+    const bio = document.getElementById("bio");
+    bio.innerHTML = t(SITE.bio, lang).map(p => `<p>${withLogos(p)}</p>`).join("");
+    hardenLinks(bio);
 
     document.getElementById("contact").innerHTML = contactHTML(lang);
 

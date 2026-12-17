@@ -5,15 +5,24 @@
 const SITE = {
   name: { en: "Zhuobin Huang", zh: "黄卓彬" },
 
-  // One paragraph per item. Plain HTML is allowed (links, <b>).
+  // Logos of places I have been. Write [[nus]] in the bio to put the NUS logo there.
+  logos: {
+    nus: "images/logos/nus.jpg",
+    uestc: "images/logos/uestc.png",
+    sjtu: "images/logos/sjtu.png",
+    bytedance: "images/logos/bytedance.jpg",
+    oneflow: "images/logos/oneflow.png"
+  },
+
+  // One paragraph per item. Plain HTML is allowed (links, <b>), plus [[logo]] marks.
   bio: {
     en: [
-      "I am Zhuobin Huang (Zobin), a PhD student in the Xtra Computing Group at the National University of Singapore, advised by Prof. Bingsheng He. I work on making large GPU systems observable, so that the people who run them can see what the hardware is actually doing.",
-      "Before that I received my M.Eng and B.Eng from the University of Electronic Science and Technology of China, worked as a research assistant at IPADS, Shanghai Jiao Tong University, and interned at ByteDance, OneFlow and Shanghai AI Lab."
+      "I am <b>Zhuobin Huang</b> (Zobin), a PhD student in the [[nus]] <a href=\"https://www.xtra.science/\">Xtra Computing Group, National University of Singapore</a>, advised by <a href=\"https://www.comp.nus.edu.sg/~hebs/\">Prof. Bingsheng He</a>. I work on making large GPU systems observable, so that the people who run them can see what the hardware is actually doing.",
+      "Before that I received my M.Eng and B.Eng from [[uestc]] University of Electronic Science and Technology of China, advised by <a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">Prof. Shizhong Xu</a>, and worked as a research assistant at [[sjtu]] IPADS, Shanghai Jiao Tong University, advised by <a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">Prof. Xingda Wei</a>. I also interned at [[bytedance]] ByteDance, [[oneflow]] OneFlow and Shanghai AI Lab."
     ],
     zh: [
-      "我是黄卓彬（Zobin），新加坡国立大学 Xtra Computing Group 的博士生，导师是何炳胜教授。我的研究关注大规模 GPU 系统的可观测性，让运行这些系统的人能看清硬件究竟在做什么。",
-      "此前我在电子科技大学获得工学硕士与学士学位，在上海交通大学 IPADS 实验室担任研究助理，并在字节跳动、一流科技和上海人工智能实验室实习。"
+      "我是<b>黄卓彬</b>（Zobin），[[nus]] <a href=\"https://www.xtra.science/\">新加坡国立大学 Xtra Computing Group</a> 的博士生，导师是<a href=\"https://www.comp.nus.edu.sg/~hebs/\">何炳胜教授</a>。我的研究关注大规模 GPU 系统的可观测性，让运行这些系统的人能看清硬件究竟在做什么。",
+      "此前我在 [[uestc]] 电子科技大学获得工学硕士与学士学位，导师是<a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">徐世中教授</a>；在 [[sjtu]] 上海交通大学 IPADS 实验室担任研究助理，导师是<a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">魏星达老师</a>。我也曾在 [[bytedance]] 字节跳动、[[oneflow]] 一流科技和上海人工智能实验室实习。"
     ]
   },
 
