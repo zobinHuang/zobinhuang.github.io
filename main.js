@@ -23,6 +23,10 @@
       .join(" · ");
   }
 
+  function endWithPeriod(s) {
+    return /[.?!]$/.test(s) ? s : s + ".";
+  }
+
   function render(lang) {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.title = t(SITE.name, lang);
@@ -48,7 +52,7 @@
 
     document.getElementById("papers").innerHTML = SITE.papers.map(p => `
       <li>
-        ${p.title}. ${p.authors}. ${p.venue}.
+        ${[p.title, p.authors, p.venue].map(endWithPeriod).join(" ")}
         ${p.links && p.links.length ? linksHTML(p.links, lang) : ""}
       </li>`).join("");
 
