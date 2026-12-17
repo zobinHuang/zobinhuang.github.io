@@ -68,8 +68,9 @@
   function withLogos(html) {
     const img = k => SITE.logos && SITE.logos[k]
       ? `<img class="logo" src="${esc(SITE.logos[k])}" alt="">` : "";
-    // Keep each logo on the same line as the word or link after it.
-    return html.replace(/\[\[(\w+)\]\]\s*(<a\b[^>]*>.*?<\/a>|[^\s<]+)?/g, (m, k, next) =>
+    // Keep each logo on the same line as the link, the word or, in Chinese,
+    // the one character after it, so a long phrase can still wrap.
+    return html.replace(/\[\[(\w+)\]\]\s*(<a\b[^>]*>.*?<\/a>|[A-Za-z0-9][\w.'’-]*|[^\s<])?/g, (m, k, next) =>
       next ? `<span class="nowrap">${img(k)} ${next}</span>` : img(k));
   }
 
@@ -243,7 +244,7 @@
           n.images.map(im => {
             if (typeof im === "string") return `<figure>${mediaHTML(im, "")}</figure>`;
             const cap = t(im.caption, lang);
-            return `<figure>${mediaHTML(im.src, cap.replace(/\n/g, " "))}${cap ? `<figcaption>${esc(cap).replace(/\n/g, "<br>")}</figcaption>` : ""}</figure>`;
+            return `<figure>${mediaHTML(im.src, cap.replace(/\n/g, " "))}${cap ? `<figcaption>${esc(cap).replace(/\n/g, lang === "zh" ? "<br>" : " <br>")}</figcaption>` : ""}</figure>`;
           }).join("")
         }</div>` : ""}
         </div>
@@ -332,12 +333,17 @@
 
   function placeCursor() {
     queued = false;
-    const bodies = timeline.querySelectorAll(".news-body");
-    if (!bodies.length) return;
-    const box = timeline.getBoundingClientRect();
-    const first = bodies[0].getBoundingClientRect();
-    const last = bodies[bodies.length - 1].getBoundingClientRect();
     const items = [...timeline.querySelectorAll("#news > li")];
+    if (!items.length) return;
+    // On a phone the line runs down each whole entry, date included, and the
+    // tag sits right of it; on a wider screen it runs beside the text, the tag
+    // on its left among the dates.
+    const phone = matchMedia("(max-width: 600px)").matches;
+    const lineOf = li => phone ? li : li.querySelector(".news-body");
+    const box = timeline.getBoundingClientRect();
+    const first = lineOf(items[0]).getBoundingClientRect();
+    const last = lineOf(items[items.length - 1]).getBoundingClientRect();
+    const xFor = w => phone ? first.left - box.left + 3 : first.left - box.left - 4 - w;
     // The arrow points at the line, between the first dot and the last.
     const DOT = 11, GAP = 6;
     const top = first.top - box.top + DOT;
@@ -372,7 +378,7 @@
     // arrow: how far down the tag its arrow sits, which is the point on the line.
     const arrowAt = () => cursor.querySelector("i").offsetTop;
     let h = cursor.offsetHeight, w = cursor.offsetWidth, k = arrowAt();
-    let x = first.left - box.left - 4 - w;
+    let x = xFor(w);
     const lo = first.top - box.top + k, hi = last.bottom - box.top - (h - k);
     for (const li of items) {
       const r = li.querySelector(".news-date").getBoundingClientRect();
@@ -386,12 +392,12 @@
     }
     setLabel();
     h = cursor.offsetHeight; w = cursor.offsetWidth; k = arrowAt();
-    x = first.left - box.left - 4 - w;
+    x = xFor(w);
     cursor.style.transform = `translate(${x}px, ${y - k}px)`;
 
     // Entries the tag has passed fill their dot.
     items.forEach(li => {
-      const dot = li.querySelector(".news-body").getBoundingClientRect().top - box.top + DOT;
+      const dot = lineOf(li).getBoundingClientRect().top - box.top + DOT;
       li.classList.toggle("passed", dot <= y);
     });
   }

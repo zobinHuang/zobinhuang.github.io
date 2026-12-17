@@ -248,13 +248,23 @@ footer .colophon { margin: 0; white-space: nowrap; }
   #news li p.news-date { text-align: left; margin-bottom: 0.3em; font-weight: bold; }
   #news li.pinned p.news-date { display: flex; align-items: center; gap: 10px; }
   .pin-badge { margin: 0; }
-  /* Room on the left for the era tag, which is a little smaller here. */
-  .timeline { margin-left: -6px; }
-  #news { padding-left: 84px; }
-  .era-cursor { flex-wrap: wrap; width: 76px; justify-content: flex-end; }
-  .era-cursor img { width: 24px; height: 24px; margin: 0 12px 3px 0; }
-  .era-cursor span { width: 64px; margin-right: 4px; white-space: normal; }
-  .era-cursor i { width: 8px; }
+  /* Phones: the line runs down the left edge of every entry, date and all,
+     so the text keeps the full width; the tag floats just right of the line
+     while the page scrolls, pointing back at it. */
+  #news > li { display: block; position: relative; border-left: 1px solid #000; padding: 0 0 1.6em 18px; }
+  #news > li:last-child { padding-bottom: 0; }
+  #news > li::before { content: ""; position: absolute; left: -5px; top: 0.45em; width: 7px; height: 7px; border: 1px solid #000; border-radius: 50%; background: #fff; transition: background 0.2s ease; }
+  #news > li.passed::before { background: #000; }
+  .news-body, #news li:last-child .news-body { border-left: none; padding: 0; }
+  .news-body::before { display: none; }
+  .era-cursor { padding: 2px 9px 2px 3px; background: #fff; border: 1px solid #000; border-radius: 16px; box-shadow: 2px 2px 0 #000; }
+  .era-cursor i { order: -2; width: 7px; margin-right: 5px; transform: scaleX(-1); }
+  .era-cursor img { order: -1; width: 22px; height: 22px; margin-right: 6px; }
+  .era-cursor span { margin: 0; }
+  /* Pictures one per row, at full width. */
+  .news-images { grid-template-columns: 1fr; }
+  /* Tall photos are cut to a shorter frame, faces kept in view. */
+  .news-images img { max-height: 300px; object-fit: cover; object-position: center 30%; }
   footer { flex-direction: column; align-items: flex-start; }
   .slide { grid-template-columns: 1fr; height: auto; }
   .slide-media img, .slide-media video { width: 100%; }
@@ -266,9 +276,10 @@ footer .colophon { margin: 0; white-space: nowrap; }
      the address, the contacts as a two by two grid. */
   main { padding: 28px 18px 56px; }
   h2 { margin: 2em 0 0.9em; }
-  .topbar { align-items: center; gap: 12px; margin-bottom: 28px; }
+  .topbar { align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 28px; }
   .topbar .name { white-space: nowrap; font-size: 1.15em; }
-  .switch { gap: 8px; flex: none; }
+  .switch { gap: 8px; flex: none; margin-left: auto; }
+  footer .colophon, #legacy { white-space: normal; }
   .switch a { padding: 1px 8px; }
   .intro .side { display: flex; align-items: flex-end; gap: 16px; }
   .portrait { width: 112px; height: 112px; flex: none; }
@@ -277,8 +288,23 @@ footer .colophon { margin: 0; white-space: nowrap; }
   .contact { justify-content: center; padding: 4px 10px; }
   .slide-media img, .slide-media video { height: auto; aspect-ratio: 5 / 3; }
   .carousel-nav { margin-top: 12px; }
-  #news .partners { gap: 8px 18px; }
-  .news-images { gap: 8px; }
+  /* Partners in a tidy three column grid, every row the same height. */
+  #news .partners { display: grid; grid-template-columns: repeat(3, max-content); gap: 12px 20px; align-items: center; }
+  #news .partners li { height: 24px; }
+  /* A button after the text sits on its own line, flush with the text. */
+  #news .links.inline { display: flex; margin: 0.6em 0 0; }
+  .news-images { gap: 14px; }
+  .news-images figcaption { text-align: left; margin-top: 0.5em; }
+  .news-images figcaption br { display: none; }
+  /* Several pictures: one swipeable row, the next picture peeking in from
+     the right edge of the screen. */
+  .news-images:has(figure + figure) {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-right: -18px; padding-right: 18px; scrollbar-width: none;
+  }
+  .news-images:has(figure + figure)::-webkit-scrollbar { display: none; }
+  .news-images:has(figure + figure) figure { flex: 0 0 84%; scroll-snap-align: start; }
+  .news-images:has(figure + figure) img { height: 230px; max-height: none; }
   #legacy { align-self: stretch; font-size: 0.87em; padding: 6px 10px; }
   #legacy span[data-text] { flex: 1; }
 }
@@ -297,3 +323,8 @@ footer .colophon { margin: 0; white-space: nowrap; }
   line-height: 0;
 }
 #mail-pop img { display: block; }
+
+/* The narrowest phones: partners in two columns so the row fits. */
+@media (max-width: 370px) {
+  #news .partners { grid-template-columns: repeat(2, max-content); }
+}
