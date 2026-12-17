@@ -8,7 +8,7 @@
   <title>Zhuobin Huang</title>
   <meta name="description" content="Zhuobin Huang, PhD student at National University of Singapore.">
   <link rel="icon" href="images/me.jpg">
-  <link rel="stylesheet" href="style.css?v=63">
+  <link rel="stylesheet" href="style.css?v=81">
 </head>
 <body>
   <main>
@@ -45,12 +45,22 @@
 
     <section>
       <h2 data-text="newsTitle"></h2>
-      <ul id="news"></ul>
+      <div class="timeline">
+        <ul id="news"></ul>
+        <div class="era-cursor" aria-hidden="true"><img alt="" width="28" height="28"><span></span><i></i></div>
+      </div>
     </section>
 
     <section>
       <h2 data-text="projectsTitle"></h2>
-      <div id="projects"></div>
+      <div class="carousel" id="projects">
+        <div class="carousel-track"></div>
+        <div class="carousel-nav">
+          <a href="#" class="carousel-prev" aria-label="Previous">&larr;</a>
+          <span class="carousel-count"></span>
+          <a href="#" class="carousel-next" aria-label="Next">&rarr;</a>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -70,7 +80,7 @@
   </main>
 
   <noscript><p>Please enable JavaScript to view this page.</p></noscript>
-  <script src="content.js?v=63"></script>
-  <script src="main.js?v=63"></script>
+  <script src="content.js?v=81"></script>
+  <script src="main.js?v=81"></script>
 </body>
 </html>

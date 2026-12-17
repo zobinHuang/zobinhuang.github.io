@@ -79,7 +79,7 @@ const SITE = {
     }
   ],
 
-  projectsTitle: { en: "What I have built", zh: "已构建的项目" },
+  projectsTitle: { en: "What I built before", zh: "以前构建的项目" },
 
   // Each project: a title, one paragraph and its links on the left, media on the right.
   // Media go in images/projects/. An entry is a picture path, or
@@ -87,6 +87,7 @@ const SITE = {
   projects: [
     {
       title: { en: "PhoenixOS", zh: "PhoenixOS" },
+      date: { en: "May 2023 to Jul 2025", zh: "2023 年 5 月至 2025 年 7 月" },
       media: [{ video: "images/projects/phoenixos.mp4", poster: "images/projects/phoenixos-poster.jpg" }],
       text: {
         en: "An OS level system that checkpoints and restores GPU processes while they keep running. It overlaps checkpointing with kernel execution through copy on write and recomputation, and speeds up restore by pooling GPU contexts. Published at SOSP 2025.",
@@ -96,10 +97,51 @@ const SITE = {
         { label: { en: "Code", zh: "代码" }, href: "https://github.com/SJTU-IPADS/PhoenixOS" },
         { label: { en: "Paper", zh: "论文" }, href: "https://doi.org/10.1145/3731569.3764813" }
       ]
+    },
+    {
+      title: { en: "OpenRaaS", zh: "OpenRaaS" },
+      date: { en: "Oct 2021 to Jul 2022", zh: "2021 年 10 月至 2022 年 7 月" },
+      media: [{ video: "images/projects/openraas.mp4", poster: "images/projects/openraas-poster.jpg" }],
+      text: {
+        en: "An open Resource as a Service platform that runs desktop applications, such as games and IDEs, in the browser. It splits an application into its runtime, its files and its rendering, and places each on machines near the user for low latency and fast startup.",
+        zh: "一个开放的资源即服务（Resource as a Service）平台，让游戏、IDE 等桌面应用直接在浏览器中运行。它把应用拆分为运行环境、运行文件与渲染三部分，分别部署在靠近用户的机器上，带来低延迟与快速启动。"
+      },
+      links: [
+        { label: { en: "Code", zh: "代码" }, href: "https://github.com/zobinHuang/OpenRaaS" }
+      ]
+    },
+    {
+      title: { en: "RL-Arm", zh: "RL-Arm" },
+      date: { en: "Mar 2022 to Aug 2022", zh: "2022 年 3 月至 2022 年 8 月" },
+      media: ["images/projects/rl-arm.jpg"],
+      text: {
+        en: "A robotic arm trained with reinforcement learning to track the user's face. It finds the face with YOLOv2 and moves the arm with a DDPG policy, running on HiSilicon boards with OpenHarmony. It won the National First Prize in the National College Student Embedded Chip and System Design Competition.",
+        zh: "一个基于强化学习训练、能追踪用户人脸的机械臂装置。它用 YOLOv2 识别人脸，用 DDPG 策略控制机械臂，运行在搭载 OpenHarmony 的海思芯片平台上，获得全国大学生嵌入式芯片与系统设计竞赛全国一等奖。"
+      },
+      links: [
+        { label: { en: "Report", zh: "报告" }, href: "images/projects/rl-arm-report.pdf" }
+      ]
     }
   ],
 
   newsTitle: { en: "News", zh: "动态" },
+  // The tag on the news timeline names where I was studying at that time.
+  // A month between two stages counts toward the later one.
+  // My avatar of each year, shown beside the tag on the news timeline. A year
+  // without one uses the closest earlier year.
+  avatars: {
+    2021: "images/avatars/2021.jpg",
+    2022: "images/avatars/2022.jpg",
+    2023: "images/avatars/2023.jpg",
+    2024: "images/avatars/2024.jpg",
+    2025: "images/avatars/2025.jpg",
+    2026: "images/avatars/2026.jpg?v=2"
+  },
+  stages: [
+    { label: { en: "PhD Candidate", zh: "博士在读" }, from: "2024-08" },
+    { label: { en: "Master", zh: "硕士" }, from: "2021-09", to: "2024-06" },
+    { label: { en: "Bachelor", zh: "本科" }, from: "2017-09", to: "2021-06" }
+  ],
 
   // Newest first. date is free text; leave it "" to show none.
   // links are buttons shown right after the text. images are optional pictures
@@ -192,8 +234,8 @@ const SITE = {
     {
       date: { en: "Aug 2022", zh: "2022 年 8 月" },
       text: {
-        en: "Led a team that won the National First Prize in the National College Student Embedded Chip and System Design Competition.",
-        zh: "我带领的参赛队在全国大学生嵌入式芯片与系统设计竞赛中获得全国一等奖。"
+        en: "Led a team that won the National First Prize with RL-Arm, a robotic arm trained with reinforcement learning to track the user's face.",
+        zh: "带领团队凭借 RL-Arm 获得全国一等奖，这是一个基于强化学习训练、能追踪用户人脸的机械臂装置。"
       },
       images: ["images/news/socchina-2022.jpg"]
     },

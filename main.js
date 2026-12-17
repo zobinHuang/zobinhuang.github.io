@@ -98,76 +98,115 @@
     return /[.?!]$/.test(s) ? s : s + ".";
   }
 
-  // "What I am building": one slide at a time. A video slide turns when its
-  // video has played to the end; a picture or a looping animation turns after
-  // a few seconds. Nothing turns while the pointer is over it.
+  // "What I am building" and "What I have built": one slide at a time. A
+  // video slide turns when its video has played to the end; a picture or a
+  // looping animation turns after a few seconds. Nothing turns while the
+  // pointer is over it.
   const SLIDE_SECONDS = 7;
-  const carousel = { i: 0, timer: null, hover: false, pending: false };
 
-  function renderBuilding(lang) {
-    const box = document.getElementById("building");
-    box.querySelector(".carousel-track").innerHTML = SITE.building.map(b => `
-      <article class="slide">
-        <div class="slide-media">${mediaHTML(b.media, t(b.title, lang), true)}</div>
-        <div class="slide-text">
-          <h3>${b.logo ? `<img class="slide-logo" src="${esc(b.logo)}" alt="">` : ""}${t(b.title, lang)}</h3>
-          <p>${t(b.text, lang)}</p>
-          ${b.links && b.links.length ? `<p class="links">${linksHTML(b.links, lang)}</p>` : ""}
-        </div>
-      </article>`).join("");
-    box.querySelectorAll(".slide video").forEach(v => {
-      v.addEventListener("ended", () => { if (v === currentVideo()) advance(); });
-      // A video that cannot play falls back to the timer.
-      v.addEventListener("error", () => { if (v === currentVideo()) armTimer(); });
-    });
-    showSlide(carousel.i);
-  }
+  function makeCarousel(id, items) {
+    const box = document.getElementById(id);
+    const c = { i: 0, timer: null, hover: false, pending: false };
 
-  function showSlide(i) {
-    const n = SITE.building.length;
-    carousel.i = (i + n) % n;
-    const box = document.getElementById("building");
-    box.querySelector(".carousel-track").style.transform = `translateX(-${carousel.i * 100}%)`;
-    box.querySelector(".carousel-count").textContent = `${carousel.i + 1} / ${n}`;
-    armSlide();
-  }
-
-  function currentVideo() {
-    const slide = document.querySelectorAll("#building .slide")[carousel.i];
-    return slide ? slide.querySelector("video") : null;
-  }
-
-  // Start the slide now shown: its video from the beginning, or the timer.
-  function armSlide() {
-    clearTimeout(carousel.timer);
-    carousel.pending = false;
-    const v = currentVideo();
-    document.querySelectorAll("#building .slide video").forEach(o => { if (o !== v) o.pause(); });
-    if (v) {
-      v.currentTime = 0;
-      const p = v.play();
-      if (p) p.catch(() => armTimer());
-      // In case "ended" never comes, turn a little after the video's length.
-      const backup = () => {
-        if (v !== currentVideo() || !isFinite(v.duration)) return;
-        clearTimeout(carousel.timer);
-        carousel.timer = setTimeout(advance, (v.duration + 2) * 1000);
-      };
-      if (v.readyState >= 1) backup(); else v.addEventListener("loadedmetadata", backup, { once: true });
-    } else {
-      armTimer();
+    function render(lang) {
+      box.querySelector(".carousel-track").innerHTML = items().map(b => {
+        const media = Array.isArray(b.media) ? b.media[0] : b.media;
+        return `
+        <article class="slide">
+          <div class="slide-media">${media ? mediaHTML(media, t(b.title, lang), true) : ""}</div>
+          <div class="slide-text">
+            <div class="slide-head">
+              <h3>${b.logo ? `<img class="slide-logo" src="${esc(b.logo)}" alt="">` : ""}${t(b.title, lang)}</h3>
+              ${b.links && b.links.length ? `<p class="links">${linksHTML(b.links, lang)}</p>` : ""}
+            </div>
+            ${b.date ? `<p class="slide-date">${esc(t(b.date, lang))}</p>` : ""}
+            <p>${t(b.text, lang)}</p>
+          </div>
+        </article>`;
+      }).join("");
+      box.querySelectorAll(".slide video").forEach(v => {
+        v.addEventListener("ended", () => { if (v === current()) advance(); });
+        // A video that cannot play falls back to the timer.
+        v.addEventListener("error", () => { if (v === current()) armTimer(); });
+      });
+      show(c.i);
     }
+
+    function show(i) {
+      const n = items().length;
+      c.i = (i + n) % n;
+      box.querySelector(".carousel-track").style.transform = `translateX(-${c.i * 100}%)`;
+      box.querySelector(".carousel-count").textContent = `${c.i + 1} / ${n}`;
+      arm();
+    }
+
+    function current() {
+      const slide = box.querySelectorAll(".slide")[c.i];
+      return slide ? slide.querySelector("video") : null;
+    }
+
+    // Start the slide now shown: its video from the beginning, or the timer.
+    function arm() {
+      clearTimeout(c.timer);
+      c.pending = false;
+      const v = current();
+      box.querySelectorAll(".slide video").forEach(o => { if (o !== v) o.pause(); });
+      if (v) {
+        v.currentTime = 0;
+        const p = v.play();
+        if (p) p.catch(() => armTimer());
+        // In case "ended" never comes, turn a little after the video's length.
+        const backup = () => {
+          if (v !== current() || !isFinite(v.duration)) return;
+          clearTimeout(c.timer);
+          c.timer = setTimeout(advance, (v.duration + 2) * 1000);
+        };
+        if (v.readyState >= 1) backup(); else v.addEventListener("loadedmetadata", backup, { once: true });
+      } else {
+        armTimer();
+      }
+    }
+
+    function armTimer() {
+      clearTimeout(c.timer);
+      c.timer = setTimeout(advance, SLIDE_SECONDS * 1000);
+    }
+
+    function advance() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (c.hover) { c.pending = true; return; }
+      show(c.i + 1);
+    }
+
+    box.querySelector(".carousel-prev").addEventListener("click", e => { e.preventDefault(); show(c.i - 1); });
+    box.querySelector(".carousel-next").addEventListener("click", e => { e.preventDefault(); show(c.i + 1); });
+    box.addEventListener("mouseenter", () => {
+      c.hover = true;
+      if (!current()) clearTimeout(c.timer);
+    });
+    box.addEventListener("mouseleave", () => {
+      c.hover = false;
+      if (c.pending) { c.pending = false; setTimeout(advance, 1500); }
+      else if (!current()) armTimer();
+    });
+
+    return { render };
   }
 
-  function armTimer() {
-    clearTimeout(carousel.timer);
-    carousel.timer = setTimeout(advance, SLIDE_SECONDS * 1000);
-  }
+  const building = makeCarousel("building", () => SITE.building);
+  const built = makeCarousel("projects", () => SITE.projects);
 
-  function advance() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (carousel.hover) { carousel.pending = true; return; }
-    showSlide(carousel.i + 1);
+  // Which of SITE.stages a news date such as "Oct 2022" falls in: the
+  // earliest stage that had not ended by then.
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function stageOf(date) {
+    const m = /^(\w{3}) (\d{4})$/.exec(date || "");
+    if (!m) return 0;
+    const at = Number(m[2]) * 12 + MONTHS.indexOf(m[1]);
+    const month = s => { const [y, mo] = s.split("-").map(Number); return y * 12 + mo - 1; };
+    let found = 0;
+    SITE.stages.forEach((st, i) => { if (!st.to || month(st.to) >= at) found = i; });
+    return found;
   }
 
   function render(lang) {
@@ -184,25 +223,14 @@
 
     document.getElementById("contact").innerHTML = contactHTML(lang);
 
-    renderBuilding(lang);
-
-    document.getElementById("projects").innerHTML = SITE.projects.map(p => `
-      <article class="project">
-        <div class="project-text">
-          <h3>${t(p.title, lang)}</h3>
-          <p>${t(p.text, lang)}</p>
-          ${p.links && p.links.length ? `<p class="links">${linksHTML(p.links, lang)}</p>` : ""}
-        </div>
-        ${p.media && p.media.length ? `<div class="project-images">${
-          p.media.map(m => mediaHTML(m, t(p.title, lang))).join("")
-        }</div>` : ""}
-      </article>`).join("");
+    building.render(lang);
+    built.render(lang);
 
     const news = document.getElementById("news");
     news.innerHTML = SITE.news.map(n => {
       const date = t(n.date, lang);
       return `
-      <li>
+      <li data-stage="${stageOf(n.date && n.date.en)}" data-year="${esc(((n.date && n.date.en) || "").slice(-4))}">
         <p class="news-date">${esc(date)}</p>
         <div class="news-body">
         ${n.text ? `<p>${withLogos(t(n.text, lang))}${n.links && n.links.length ? ` <span class="links inline">${linksHTML(n.links, lang)}</span>` : ""}</p>` : ""}
@@ -280,21 +308,111 @@
       if (lang === "en") url.searchParams.delete("lang"); else url.searchParams.set("lang", lang);
       history.replaceState(null, "", url);
       render(lang);
+      queueCursor();
     });
   });
 
-  const box = document.getElementById("building");
-  box.querySelector(".carousel-prev").addEventListener("click", e => { e.preventDefault(); showSlide(carousel.i - 1); });
-  box.querySelector(".carousel-next").addEventListener("click", e => { e.preventDefault(); showSlide(carousel.i + 1); });
-  box.addEventListener("mouseenter", () => {
-    carousel.hover = true;
-    if (!currentVideo()) clearTimeout(carousel.timer);
-  });
-  box.addEventListener("mouseleave", () => {
-    carousel.hover = false;
-    if (carousel.pending) { carousel.pending = false; setTimeout(advance, 1500); }
-    else if (!currentVideo()) armTimer();
-  });
+  // The news timeline: a tag left of the line points at it with an arrow,
+  // follows the middle of the screen, and names where I was studying then.
+  // Entries it has passed get a filled dot.
+  const timeline = document.querySelector(".timeline");
+  const cursor = timeline.querySelector(".era-cursor");
+  const cursorText = cursor.querySelector("span");
+  const cursorFace = cursor.querySelector("img");
+  function avatarFor(year) {
+    const years = Object.keys(SITE.avatars || {}).map(Number).sort((a, b) => a - b);
+    if (!years.length) return "";
+    const y = Number(year);
+    const pick = years.filter(v => v <= y).pop() ?? years[0];
+    return SITE.avatars[pick];
+  }
+  // Load every avatar up front so the swap is instant.
+  Object.values(SITE.avatars || {}).forEach(src => { new Image().src = src; });
+  let era = -1, queued = false;
+
+  function placeCursor() {
+    queued = false;
+    const bodies = timeline.querySelectorAll(".news-body");
+    if (!bodies.length) return;
+    const box = timeline.getBoundingClientRect();
+    const first = bodies[0].getBoundingClientRect();
+    const last = bodies[bodies.length - 1].getBoundingClientRect();
+    const items = [...timeline.querySelectorAll("#news > li")];
+    // The arrow points at the line, between the first dot and the last.
+    const DOT = 11, GAP = 6;
+    const top = first.top - box.top + DOT;
+    const bottom = Math.max(top, last.top - box.top + DOT);
+    let y = Math.min(bottom, Math.max(top, innerHeight * 0.45 - box.top));
+
+    const setLabel = () => {
+      // The stage there: that of the last entry whose top the tag has reached.
+      let now = 0, year = "";
+      items.forEach(li => {
+        if (li.getBoundingClientRect().top - box.top <= y) { now = Number(li.dataset.stage); year = li.dataset.year || year; }
+      });
+      if (!year && items.length) year = items[0].dataset.year;
+      const src = avatarFor(year);
+      if (src && cursorFace.getAttribute("src") !== src) cursorFace.src = src;
+      const label = t(SITE.stages[now].label, document.documentElement.lang === "zh-CN" ? "zh" : "en");
+      if (now !== era || cursorText.textContent !== label) {
+        const turned = era !== -1 && now !== era;
+        era = now;
+        cursorText.textContent = label;
+        if (turned && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          cursor.classList.remove("flip");
+          void cursor.offsetWidth;
+          cursor.classList.add("flip");
+        }
+      }
+    };
+    setLabel();
+
+    // The tag never covers a date: when it would, it jumps to the nearer
+    // side of that date, staying on the line.
+    // arrow: how far down the tag its arrow sits, which is the point on the line.
+    const arrowAt = () => cursor.querySelector("i").offsetTop;
+    let h = cursor.offsetHeight, w = cursor.offsetWidth, k = arrowAt();
+    let x = first.left - box.left - 4 - w;
+    const lo = first.top - box.top + k, hi = last.bottom - box.top - (h - k);
+    for (const li of items) {
+      const r = li.querySelector(".news-date").getBoundingClientRect();
+      if (r.right <= box.left + x || r.left >= box.left + x + w) continue;
+      const dTop = r.top - box.top - GAP, dBottom = r.bottom - box.top + GAP;
+      if (y + (h - k) <= dTop || y - k >= dBottom) continue;
+      const above = dTop - (h - k), below = dBottom + k;
+      const choices = [above, below].filter(c => c >= lo && c <= hi);
+      if (!choices.length) continue;
+      y = choices.reduce((a, b) => Math.abs(a - y) <= Math.abs(b - y) ? a : b);
+    }
+    setLabel();
+    h = cursor.offsetHeight; w = cursor.offsetWidth; k = arrowAt();
+    x = first.left - box.left - 4 - w;
+    cursor.style.transform = `translate(${x}px, ${y - k}px)`;
+
+    // Entries the tag has passed fill their dot.
+    items.forEach(li => {
+      const dot = li.querySelector(".news-body").getBoundingClientRect().top - box.top + DOT;
+      li.classList.toggle("passed", dot <= y);
+    });
+  }
+
+
+
+  function queueCursor() {
+    if (!queued) { queued = true; requestAnimationFrame(placeCursor); }
+  }
+  // The tag shows only while the page scrolls, and fades out once it stops.
+  let idle = null;
+  addEventListener("scroll", () => {
+    queueCursor();
+    timeline.classList.add("scrolling");
+    clearTimeout(idle);
+    idle = setTimeout(() => timeline.classList.remove("scrolling"), 800);
+  }, { passive: true });
+  addEventListener("resize", queueCursor);
+  // Pictures change the height of the list as they load.
+  if ("ResizeObserver" in window) new ResizeObserver(queueCursor).observe(timeline);
 
   render(pickLang());
+  queueCursor();
 })();
