@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>Zhuobin Huang</title>
   <meta name="description" content="Zhuobin Huang, PhD student at National University of Singapore.">
   <link rel="icon" href="images/me.jpg">
@@ -23,7 +25,7 @@
       <img class="portrait" src="images/me.jpg" alt="Zhuobin Huang">
       <div>
         <div id="bio"></div>
-        <p id="contact"></p>
+        <p id="contact" class="contacts"></p>
       </div>
     </section>
 
@@ -38,7 +40,7 @@
     </section>
 
     <footer>
-      <p><a id="legacy" href="https://zobinhuang.github.io/" data-text="legacy"></a></p>
+      <p><a id="legacy" href="https://zobinhuang.github.io/" target="_blank" rel="noopener noreferrer" data-text="legacy"></a></p>
     </footer>
   </main>
 

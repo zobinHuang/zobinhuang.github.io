@@ -17,16 +17,20 @@ const SITE = {
     ]
   },
 
+  // Contact links, each drawn with its logo (icon: email, github, linkedin, x).
+  // The email address is kept in two parts and only joined when clicked,
+  // so it never sits in the page for scrapers to harvest.
   contact: [
-    { label: { en: "Email", zh: "邮箱" }, href: "mailto:zobin1999@gmail.com" },
-    { label: { en: "GitHub", zh: "GitHub" }, href: "https://github.com/zobinHuang" },
-    { label: { en: "LinkedIn", zh: "LinkedIn" }, href: "https://www.linkedin.com/in/zhuobin-huang-a91522214/" }
+    { icon: "email", label: { en: "Email", zh: "邮箱" }, email: { user: "zobin1999", domain: "gmail.com" } },
+    { icon: "github", label: { en: "GitHub", zh: "GitHub" }, href: "https://github.com/zobinHuang" },
+    { icon: "linkedin", label: { en: "LinkedIn", zh: "LinkedIn" }, href: "https://www.linkedin.com/in/zhuobin-huang-a91522214/" },
+    { icon: "x", label: { en: "X", zh: "X" }, href: "https://x.com/HuangZobin" }
   ],
 
   projectsTitle: { en: "What I am building", zh: "正在构建的项目" },
 
-  // Each project: a title, any number of images, one paragraph, any number of links.
-  // Put images in images/projects/ and list their paths here.
+  // Each project: a title, one paragraph and its links on the left, an image on the right.
+  // Put images in images/projects/. If you list several images they stack on the right.
   projects: [
     {
       title: { en: "PhoenixOS", zh: "PhoenixOS" },
@@ -42,7 +46,7 @@ const SITE = {
     },
     {
       title: { en: "Project name", zh: "项目名称" },
-      images: ["images/projects/placeholder.svg", "images/projects/placeholder.svg"],
+      images: ["images/projects/placeholder.svg"],
       text: {
         en: "One paragraph about this project: what it is, why it matters, and where it stands now.",
         zh: "用一段话介绍这个项目：它是什么，为什么重要，现在进展到哪里。"
