@@ -19,11 +19,11 @@ const SITE = {
   bio: {
     en: [
       "I am <b>Zhuobin Huang</b> (Zobin), a PhD candidate in the [[nus]] <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> at the National University of Singapore, advised by <a href=\"https://www.comp.nus.edu.sg/~hebs/\">Prof. Bingsheng He</a>. I work on making large GPU systems observable, so that the people who run them can see what the hardware is actually doing.",
-      "Before that I received my M.Eng and B.Eng from [[uestc]] University of Electronic Science and Technology of China, advised by <a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">Prof. Shizhong Xu</a>, and worked as a research assistant at [[sjtu]] IPADS, Shanghai Jiao Tong University, advised by <a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">Prof. Xingda Wei</a>. I also interned at [[bytedance]] ByteDance and [[oneflow]] OneFlow."
+      "Before that I received my M.Eng and B.Eng from [[uestc]] University of Electronic Science and Technology of China, advised by <a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">Prof. Shizhong Xu</a>, and worked as a research assistant at [[sjtu]] IPADS, Shanghai Jiao Tong University, advised by <a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">Prof. Xingda Wei</a>. I also interned at [[bytedance]] ByteDance and [[oneflow]] OneFlow (now SiliconFlow)."
     ],
     zh: [
       "我是<b>黄卓彬</b>（Zobin），[[nus]] 新加坡国立大学 <a href=\"https://www.xtra.science/\">Xtra Computing Group</a> 的博士候选人，导师是<a href=\"https://www.comp.nus.edu.sg/~hebs/\">何丙胜教授</a>。我的研究关注大规模 GPU 系统的可观测性，让运行这些系统的人能看清硬件究竟在做什么。",
-      "此前我在 [[uestc]] 电子科技大学获得工学硕士与学士学位，导师是<a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">徐世中教授</a>；在 [[sjtu]] 上海交通大学 IPADS 实验室担任研究助理，导师是<a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">魏星达老师</a>。我也曾在 [[bytedance]] 字节跳动和 [[oneflow]] 一流科技实习。"
+      "此前我在 [[uestc]] 电子科技大学获得工学硕士与学士学位，导师是<a href=\"https://www.gla.uestc.edu.cn/info/1308/9282.htm\">徐世中教授</a>；在 [[sjtu]] 上海交通大学 IPADS 实验室担任研究助理，导师是<a href=\"https://ipads.se.sjtu.edu.cn/pub/members/xingda_wei\">魏星达老师</a>。我也曾在 [[bytedance]] 字节跳动和 [[oneflow]] 一流科技（现硅基流动）实习。"
     ]
   },
 
@@ -183,12 +183,26 @@ const SITE = {
       }
     },
     {
+      date: { en: "Oct 2022", zh: "2022 年 10 月" },
+      text: {
+        en: "Joined [[oneflow]] <a href=\"https://github.com/Oneflow-Inc/oneflow\">OneFlow</a> in Beijing as a research and development intern in the Framework Development Group, optimizing CUDA operators for the deep learning framework.",
+        zh: "加入北京 [[oneflow]] <a href=\"https://github.com/Oneflow-Inc/oneflow\">一流科技（OneFlow）</a>框架开发组担任研发实习生，为深度学习框架优化 CUDA 算子。"
+      }
+    },
+    {
       date: { en: "Aug 2022", zh: "2022 年 8 月" },
       text: {
         en: "Led a team that won the National First Prize in the National College Student Embedded Chip and System Design Competition.",
         zh: "我带领的参赛队在全国大学生嵌入式芯片与系统设计竞赛中获得全国一等奖。"
       },
       images: ["images/news/socchina-2022.jpg"]
+    },
+    {
+      date: { en: "Mar 2021", zh: "2021 年 3 月" },
+      text: {
+        en: "Joined [[bytedance]] ByteDance in Chengdu as a research and development intern in the IaaS Group.",
+        zh: "加入成都 [[bytedance]] 字节跳动 IaaS 团队担任研发实习生。"
+      }
     }
   ],
 
