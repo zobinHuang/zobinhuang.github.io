@@ -230,8 +230,8 @@
     news.innerHTML = SITE.news.map(n => {
       const date = t(n.date, lang);
       return `
-      <li data-stage="${stageOf(n.date && n.date.en)}" data-year="${esc(((n.date && n.date.en) || "").slice(-4))}">
-        <p class="news-date">${esc(date)}</p>
+      <li${n.pinned ? ' class="pinned"' : ""} data-stage="${stageOf(n.date && n.date.en)}" data-year="${esc(((n.date && n.date.en) || "").slice(-4))}">
+        <p class="news-date">${esc(date)}${n.pinned ? `<span class="pin-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .7 1.7L15.4 6l2.6 5.2 1.3-1.3a1 1 0 0 1 1.4 1.4l-3.5 3.5-2.8-.2-3.6 3.6.2 2.8-1.4 1.4-3.6-5.6L2.7 22.7a1 1 0 0 1-1.4-1.4l5.9-5.9-5.6-3.6L3 10.4l2.8.2 3.6-3.6-.2-2.8L12.7.7a1 1 0 0 1 1.4 1.4L12.8 3.4l5.2 2.6z"/></svg>${esc(t(SITE.pinned, lang))}</span>` : ""}</p>
         <div class="news-body">
         ${n.text ? `<p>${withLogos(t(n.text, lang))}${n.links && n.links.length ? ` <span class="links inline">${linksHTML(n.links, lang)}</span>` : ""}</p>` : ""}
         ${n.partners ? `<p class="partners-title">${esc(t(n.partnersTitle, lang))}</p><ul class="partners">${

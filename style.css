@@ -120,6 +120,9 @@ h1, h2, h3, .topbar .name { font-family: Georgia, "Times New Roman", "SimSun", "
 #news li { display: grid; grid-template-columns: 100px 1fr; column-gap: 18px; }
 #news li p { margin: 0 0 0.6em; }
 #news li p.news-date { align-self: start; margin: 0; padding-top: 1px; font-family: Georgia, "Times New Roman", "SimSun", "宋体", "Songti SC", serif; text-align: right; white-space: nowrap; }
+/* The pinned entry: a black badge under its date. */
+.pin-badge { display: flex; align-items: center; gap: 4px; width: fit-content; margin: 6px 0 0 auto; padding: 1px 7px; background: #000; color: #fff; border-radius: 3px; font-family: Verdana, Geneva, sans-serif; font-size: 0.8em; font-weight: bold; }
+.pin-badge svg { width: 11px; height: 11px; }
 .news-body { position: relative; border-left: 1px solid #000; padding: 0 0 1.4em 20px; }
 .news-body::before { content: ""; position: absolute; left: -5px; top: 0.45em; width: 7px; height: 7px; border: 1px solid #000; border-radius: 50%; background: #fff; }
 #news li:last-child .news-body { padding-bottom: 0; }
@@ -243,6 +246,8 @@ footer .colophon { margin: 0; white-space: nowrap; }
 @media (max-width: 600px) {
   #news li { grid-template-columns: 1fr; }
   #news li p.news-date { text-align: left; margin-bottom: 0.3em; font-weight: bold; }
+  #news li.pinned p.news-date { display: flex; align-items: center; gap: 10px; }
+  .pin-badge { margin: 0; }
   /* Room on the left for the era tag, which is a little smaller here. */
   .timeline { margin-left: -6px; }
   #news { padding-left: 84px; }

@@ -125,6 +125,7 @@ const SITE = {
   ],
 
   newsTitle: { en: "News", zh: "动态" },
+  pinned: { en: "Pinned", zh: "置顶" },
   // The tag on the news timeline names where I was studying at that time.
   // A month between two stages counts toward the later one.
   // My avatar of each year, shown beside the tag on the news timeline. A year
@@ -150,6 +151,7 @@ const SITE = {
   news: [
     {
       date: { en: "Nov 2026", zh: "2026 年 11 月" },
+      pinned: true,
       text: {
         en: "Released <a href=\"https://marscompute.ai/marstrace\">MarsTrace</a>, the commercial version of Xtrace. Welcome to try it!",
         zh: "发布了 Xtrace 的商业版本 <a href=\"https://marscompute.ai/marstrace\">MarsTrace</a>，欢迎试用！"
