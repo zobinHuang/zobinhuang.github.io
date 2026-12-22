@@ -261,22 +261,26 @@ const SITE = {
   // The first button names the venue and links to the paper (leave out href if there is no link yet). note is optional (an award).
   papers: [
     {
-      authors: "Xinyang Huang*, <b>Zhuobin Huang*</b>, Qijing Li, Junxue Zhang, Zhenghang Ren, Mengyu Ma, Han Tian, Bowen Liu, Kai Chen",
-      title: "PipeTune: An Efficient Performance Tuning Framework for Host Datapaths",
-      links: [{ label: { en: "NSDI'27", zh: "NSDI'27" } }] // TODO add the paper link once it is out
-    },
-    {
       authors: "<b>Zhuobin Huang</b>, Kai Zhang, Weihao Cui, Hongshi Tan, Liang Luo, Christopher Dewan, Shen Li, Bingsheng He",
       title: "Xtrace: High-Fidelity GPU Intra-Kernel Tracing via Binary-Level Instruction Splicing",
       links: [
+        { label: { en: "ASPLOS'27", zh: "ASPLOS'27" } },
         { label: { en: "arXiv'26", zh: "arXiv'26" }, href: "https://arxiv.org/abs/2609.28769" },
         { label: { en: "Commercialized as MarsTrace", zh: "已商业化为 MarsTrace" }, href: "https://marscompute.ai/marstrace" }
       ]
     },
     {
+      authors: "Xinyang Huang*, <b>Zhuobin Huang*</b>, Qijing Li, Junxue Zhang, Zhenghang Ren, Mengyu Ma, Han Tian, Bowen Liu, Kai Chen",
+      title: "PipeTune: An Efficient Performance Tuning Framework for Host Datapaths",
+      links: [{ label: { en: "NSDI'27", zh: "NSDI'27" } }] // TODO add the paper link once it is out
+    },
+    {
       authors: "Xiaoze Fan, Jianhao Wang, Weihao Cui, Han Zhao, <b>Zhuobin Huang</b>, Yangjie Zhou, Yuxian Qiu, Shixuan Sun, Bingsheng He, Quan Chen, Minyi Guo",
       title: "Dissecting How Die Scaling Breaks GPU Fine-grained Scheduling",
-      links: [{ label: { en: "arXiv'26", zh: "arXiv'26" }, href: "https://arxiv.org/abs/2609.24270" }]
+      links: [
+        { label: { en: "ASPLOS'27", zh: "ASPLOS'27" } },
+        { label: { en: "arXiv'26", zh: "arXiv'26" }, href: "https://arxiv.org/abs/2609.24270" }
+      ]
     },
     {
       authors: "Xingda Wei*, <b>Zhuobin Huang*</b>, Tianle Sun, Yingyi Hao, Rong Chen, Mingcong Han, Jinyu Gu, Haibo Chen",
