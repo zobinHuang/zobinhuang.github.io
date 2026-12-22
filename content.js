@@ -264,8 +264,7 @@ const SITE = {
       authors: "<b>Zhuobin Huang</b>, Kai Zhang, Weihao Cui, Hongshi Tan, Liang Luo, Christopher Dewan, Shen Li, Bingsheng He",
       title: "Xtrace: High-Fidelity GPU Intra-Kernel Tracing via Binary-Level Instruction Splicing",
       links: [
-        { label: { en: "ASPLOS'27", zh: "ASPLOS'27" } },
-        { label: { en: "arXiv'26", zh: "arXiv'26" }, href: "https://arxiv.org/abs/2609.28769" },
+        { label: { en: "ASPLOS'27", zh: "ASPLOS'27" }, href: "https://arxiv.org/abs/2609.28769" },
         { label: { en: "Commercialized as MarsTrace", zh: "已商业化为 MarsTrace" }, href: "https://marscompute.ai/marstrace" }
       ]
     },
@@ -278,8 +277,7 @@ const SITE = {
       authors: "Xiaoze Fan, Jianhao Wang, Weihao Cui, Han Zhao, <b>Zhuobin Huang</b>, Yangjie Zhou, Yuxian Qiu, Shixuan Sun, Bingsheng He, Quan Chen, Minyi Guo",
       title: "Dissecting How Die Scaling Breaks GPU Fine-grained Scheduling",
       links: [
-        { label: { en: "ASPLOS'27", zh: "ASPLOS'27" } },
-        { label: { en: "arXiv'26", zh: "arXiv'26" }, href: "https://arxiv.org/abs/2609.24270" }
+        { label: { en: "ASPLOS'27", zh: "ASPLOS'27" }, href: "https://arxiv.org/abs/2609.24270" }
       ]
     },
     {

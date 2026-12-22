@@ -202,7 +202,7 @@ a.paper-title:hover, a.paper-title:focus-visible { text-decoration-thickness: 2p
   background: #1f3a5f;
   color: #fff;
 }
-#papers .links a[href*="arxiv.org"] { background: #b31b1b; }
+#papers .links a.arxiv { background: #b31b1b; }
 #papers .links a[href*="marscompute.ai"] { background: #e8622c; }
 #papers .links a[href*="github.com"] { background: #e6e6e6; color: #000; font-weight: normal; }
 #papers .links a:hover, #papers .links a:focus-visible { background: #000; color: #fff; }

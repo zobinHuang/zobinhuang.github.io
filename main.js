@@ -52,7 +52,12 @@
 
   function linksHTML(links, lang) {
     return (links || [])
-      .map(l => linkHTML(l.href, esc(t(l.label, lang))))
+      .map(l => {
+        const a = linkHTML(l.href, esc(t(l.label, lang)));
+        // Preprints keep arXiv's red; a venue stays a venue even when it
+        // points at the arXiv copy.
+        return /^arXiv/.test(l.label.en) ? a.replace("<a ", '<a class="arxiv" ') : a;
+      })
       .join("");
   }
 
